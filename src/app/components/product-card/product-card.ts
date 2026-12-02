@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnChanges, Output, SimpleChanges, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { Product } from '../../models/product';
 import { AuthService } from '../../services/auth';
@@ -20,7 +20,7 @@ import {
   templateUrl: './product-card.html',
   styleUrl: './product-card.css',
 })
-export class ProductCard {
+export class ProductCard implements OnChanges {
   readonly auth = inject(AuthService);
   private readonly categoryService = inject(CategoryService);
 
@@ -30,6 +30,12 @@ export class ProductCard {
   @Output() addToCart = new EventEmitter<Product>();
 
   imageFailed = false;
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['product']) {
+      this.imageFailed = false;
+    }
+  }
 
   get categoryName(): string {
     return this.categoryService.nameOf(this.product.categoryId);

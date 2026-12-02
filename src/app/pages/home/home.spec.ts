@@ -79,7 +79,7 @@ describe('HomeComponent', () => {
         id: '37',
         name: 'Panier Anti-Gaspi Fruits',
         description: 'Fruits à sauver',
-        image: '/images/products/panier-anti-gaspi-fruits.jpg',
+        image: '/images/products/sac-anti-gaspi-fruits.jpg',
         price: 10,
         discountPercent: 40,
         antiGaspi: true,

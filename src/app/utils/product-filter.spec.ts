@@ -97,7 +97,7 @@ describe('text & product-filter utils', () => {
       id: '37',
       name: 'Panier Anti-Gaspi Fruits',
       description: 'Fruits à sauver',
-      image: '/images/products/panier-anti-gaspi-fruits.jpg',
+      image: '/images/products/sac-anti-gaspi-fruits.jpg',
       price: 12,
       discountPercent: 40,
       antiGaspi: true,
