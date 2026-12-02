@@ -473,7 +473,7 @@
     {
       "id": "38",
       "name": "Panier Anti-Gaspi Légumes",
-      "description": "Assortiment de 3 kg de légumes frais (carottes, tomates, courgettes, brocoli, pommes de terre) à cuisiner sous 48 h.",
+      "description": "Sac de 3 kg de légumes frais (poivrons, courgettes, tomates, ail et herbes fraîches) à cuisiner sous 48 h.",
       "image": "/images/products/panier-anti-gaspi-legumes.jpg",
       "price": 10.5,
       "unit": "panier",
@@ -487,11 +487,11 @@
     {
       "id": "39",
       "name": "Panier Anti-Gaspi Marché Mixte",
-      "description": "Grand panier mêlant fruits et légumes de saison à DLC très courte (oranges, pommes, carottes, courgettes, laitue).",
+      "description": "Sac kraft anti-gaspi à DLC très courte garni de courge, légumes racines, ail, gingembre et verdures de saison.",
       "image": "/images/products/panier-anti-gaspi-mixte.jpg",
       "price": 15,
       "unit": "panier",
-      "categoryId": "1",
+      "categoryId": "2",
       "stock": 6,
       "origin": "France",
       "discountPercent": 40,
@@ -501,7 +501,7 @@
     {
       "id": "40",
       "name": "Panier Anti-Gaspi Salade & Primeurs",
-      "description": "Panier fraîcheur prêt à cuisiner : laitue croquante, concombres, tomates grappes et champignons à consommer sous 24 h.",
+      "description": "Sac fraîcheur prêt à cuisiner : laitue croquante, brocoli, poivron rouge et tomates à consommer sous 24 h.",
       "image": "/images/products/panier-anti-gaspi-primeurs.jpg",
       "price": 8.5,
       "unit": "panier",
@@ -517,7 +517,12 @@
     {
       "id": "1",
       "userId": "2",
-      "items": []
+      "items": [
+        {
+          "productId": "24",
+          "quantity": 1
+        }
+      ]
     },
     {
       "id": "2",
