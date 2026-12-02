@@ -3,6 +3,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { switchMap } from 'rxjs';
+import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
 import { Product } from '../../models/product';
 import { AuthService } from '../../services/auth';
 import { CartService } from '../../services/cart';
@@ -21,7 +22,7 @@ import {
 @Component({
   selector: 'app-product-detail',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink],
+  imports: [CommonModule, FormsModule, RouterLink, ConfirmModalComponent],
   templateUrl: './product-detail.html',
   styleUrl: './product-detail.css',
 })
@@ -38,6 +39,8 @@ export class ProductDetailComponent implements OnInit {
   readonly isLoading = signal(true);
   readonly notFound = signal(false);
   readonly quantity = signal(1);
+  readonly confirmDeleteOpen = signal(false);
+  readonly deleting = signal(false);
   imageFailed = false;
 
   readonly hasPromo = hasPromo;
@@ -94,5 +97,34 @@ export class ProductDetailComponent implements OnInit {
       return;
     }
     this.cart.addAndNotify(product, this.quantity());
+  }
+
+  askDelete(): void {
+    if (!this.auth.isAdmin() || !this.product()) return;
+    this.confirmDeleteOpen.set(true);
+  }
+
+  cancelDelete(): void {
+    this.confirmDeleteOpen.set(false);
+  }
+
+  confirmDelete(): void {
+    const target = this.product();
+    if (!target || !this.auth.isAdmin() || this.deleting()) return;
+
+    this.deleting.set(true);
+    this.productService.deleteProduct(target.id).subscribe({
+      next: () => {
+        this.deleting.set(false);
+        this.confirmDeleteOpen.set(false);
+        this.toast.show(`Produit « ${target.name} » supprimé.`);
+        this.router.navigate(['/']);
+      },
+      error: () => {
+        this.deleting.set(false);
+        this.confirmDeleteOpen.set(false);
+        this.toast.show('Erreur lors de la suppression du produit.', 'danger');
+      },
+    });
   }
 }

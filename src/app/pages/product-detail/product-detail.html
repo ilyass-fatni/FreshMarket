@@ -85,9 +85,14 @@
 
         <div class="pt-3 border-top">
           @if (auth.isAdmin()) {
-          <a [routerLink]="['/admin/products', item.id, 'edit']" class="btn btn-fm-pill px-4">
-            <i class="bi bi-pencil-square me-1"></i>Modifier ce produit
-          </a>
+          <div class="d-flex flex-wrap align-items-center gap-2">
+            <a [routerLink]="['/admin/products', item.id, 'edit']" class="btn btn-fm-pill px-4">
+              <i class="bi bi-pencil-square me-1"></i>Modifier ce produit
+            </a>
+            <button type="button" class="btn btn-fm-danger px-4" (click)="askDelete()">
+              <i class="bi bi-trash me-1"></i>Supprimer ce produit
+            </button>
+          </div>
           } @else if (auth.isClient()) {
           <div class="d-flex flex-wrap align-items-center gap-3">
             <div class="input-group quantity-picker">
@@ -133,3 +138,12 @@
   </div>
   }
 </div>
+
+<app-confirm-modal
+  [open]="confirmDeleteOpen()"
+  title="Supprimer le produit"
+  [message]="'Voulez-vous vraiment supprimer « ' + (product()?.name ?? '') + ' » ? Cette action est irréversible.'"
+  confirmLabel="Supprimer"
+  (confirmed)="confirmDelete()"
+  (cancelled)="cancelDelete()">
+</app-confirm-modal>
