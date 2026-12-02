@@ -4,7 +4,14 @@ import { RouterLink } from '@angular/router';
 import { Product } from '../../models/product';
 import { AuthService } from '../../services/auth';
 import { CategoryService } from '../../services/category';
-import { discountPercentOf, discountedPrice, hasPromo, stockLabel } from '../../utils/product-filter';
+import {
+  discountPercentOf,
+  discountedPrice,
+  expirationLabel,
+  hasPromo,
+  isAntiGaspi,
+  stockLabel,
+} from '../../utils/product-filter';
 
 @Component({
   selector: 'app-product-card',
@@ -38,6 +45,14 @@ export class ProductCard {
 
   get finalPrice(): number {
     return discountedPrice(this.product);
+  }
+
+  get antiGaspi(): boolean {
+    return isAntiGaspi(this.product);
+  }
+
+  get expiryLabel(): string {
+    return expirationLabel(this.product);
   }
 
   /** Visiteur : « Disponible » / « Rupture de stock » uniquement ; Client & Admin : quantité visible. */

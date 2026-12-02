@@ -37,6 +37,8 @@ export class ProductFormComponent implements OnChanges {
     categoryId: ['', [Validators.required]],
     stock: [0, [Validators.required, Validators.min(0), Validators.pattern(/^\d+$/)]],
     origin: ['', [Validators.required, Validators.minLength(2), Validators.pattern(/.*\S.*/)]],
+    antiGaspi: [false],
+    expiresInDays: [1, [Validators.required, Validators.min(1), Validators.max(7), Validators.pattern(/^\d+$/)]],
   });
 
   get previewFinalPrice(): number {
@@ -57,6 +59,8 @@ export class ProductFormComponent implements OnChanges {
           categoryId: this.product.categoryId,
           stock: this.product.stock,
           origin: this.product.origin,
+          antiGaspi: Boolean(this.product.antiGaspi),
+          expiresInDays: this.product.expiresInDays ?? 1,
         });
       } else {
         this.form.reset({
@@ -69,6 +73,8 @@ export class ProductFormComponent implements OnChanges {
           categoryId: this.categories[0]?.id ?? '',
           stock: 0,
           origin: '',
+          antiGaspi: false,
+          expiresInDays: 1,
         });
       }
     } else if (changes['categories'] && !this.product && !this.form.controls.categoryId.value) {
@@ -76,6 +82,12 @@ export class ProductFormComponent implements OnChanges {
       if (firstId) {
         this.form.controls.categoryId.setValue(firstId);
       }
+    }
+  }
+
+  onAntiGaspiToggle(checked: boolean): void {
+    if (checked && Number(this.form.controls.discountPercent.value) === 0) {
+      this.form.controls.discountPercent.setValue(40);
     }
   }
 
@@ -101,6 +113,8 @@ export class ProductFormComponent implements OnChanges {
       categoryId: raw.categoryId,
       stock: Number(raw.stock),
       origin: raw.origin.trim(),
+      antiGaspi: raw.antiGaspi,
+      ...(raw.antiGaspi ? { expiresInDays: Number(raw.expiresInDays) } : {}),
     });
   }
 

@@ -12,7 +12,9 @@ import { ToastService } from '../../services/toast';
 import {
   discountPercentOf,
   discountedPrice,
+  expirationLabel,
   hasPromo,
+  isAntiGaspi,
   stockLabel as formatStockLabel,
 } from '../../utils/product-filter';
 
@@ -41,6 +43,8 @@ export class ProductDetailComponent implements OnInit {
   readonly hasPromo = hasPromo;
   readonly discountPercentOf = discountPercentOf;
   readonly discountedPrice = discountedPrice;
+  readonly isAntiGaspi = isAntiGaspi;
+  readonly expirationLabel = expirationLabel;
 
   ngOnInit(): void {
     this.categoryService.ensureLoaded();

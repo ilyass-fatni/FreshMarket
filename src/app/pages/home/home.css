@@ -176,3 +176,19 @@
   color: var(--fm-ink);
   font-weight: 600;
 }
+
+.antigaspi-pill {
+  border-radius: 999px;
+  border: 1px solid var(--fm-lime-gold);
+  color: var(--fm-lime-gold);
+  background: transparent;
+  padding: 0.3rem 0.9rem;
+}
+
+.antigaspi-pill:hover,
+.antigaspi-pill.active {
+  background-color: var(--fm-lime-gold);
+  border-color: var(--fm-lime-gold);
+  color: var(--fm-ink);
+  font-weight: 600;
+}

@@ -77,4 +77,19 @@ describe('ProductCard', () => {
     const button = el.querySelector('button');
     expect(button?.disabled).toBe(true);
   });
+
+  it('shows Anti-Gaspi badge and short expiration notice for anti-waste baskets', async () => {
+    fixture.componentRef.setInput('product', {
+      ...component.product,
+      name: 'Panier Anti-Gaspi Fruits',
+      discountPercent: 40,
+      antiGaspi: true,
+      expiresInDays: 1,
+    });
+    await fixture.whenStable();
+    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+    expect(text).toContain('Anti-Gaspi');
+    expect(text).toContain('-40%');
+    expect(text).toContain('Expire sous 24 h');
+  });
 });

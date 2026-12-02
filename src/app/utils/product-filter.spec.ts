@@ -2,8 +2,10 @@ import { Product } from '../models/product';
 import {
   DEFAULT_PRODUCT_FILTER,
   discountedPrice,
+  expirationLabel,
   filterProducts,
   hasPromo,
+  isAntiGaspi,
   pageCount,
   paginate,
   stockLabel,
@@ -88,5 +90,36 @@ describe('text & product-filter utils', () => {
     expect(stockLabel(0, true)).toBe('Rupture de stock');
     expect(stockLabel(12, false)).toBe('Disponible');
     expect(stockLabel(12, true)).toBe('En stock (12)');
+  });
+
+  it('filters anti-gaspi baskets and formats short expiration labels', () => {
+    const basket: Product = {
+      id: '37',
+      name: 'Panier Anti-Gaspi Fruits',
+      description: 'Fruits à sauver',
+      image: '/images/products/panier-anti-gaspi-fruits.jpg',
+      price: 12,
+      discountPercent: 40,
+      antiGaspi: true,
+      expiresInDays: 1,
+      unit: 'panier',
+      categoryId: '1',
+      stock: 5,
+      origin: 'France',
+    };
+
+    const list = [...PRODUCTS, basket];
+    const filtered = filterProducts(list, { ...DEFAULT_PRODUCT_FILTER, antiGaspiOnly: true });
+    expect(filtered.map((p) => p.id)).toEqual(['37']);
+    expect(discountedPrice(basket)).toBe(7.2);
+    expect(isAntiGaspi(basket)).toBe(true);
+    expect(isAntiGaspi(PRODUCTS[0])).toBe(false);
+
+    const refNow = new Date('2026-12-02T10:00:00Z').getTime();
+    expect(expirationLabel(basket, refNow)).toBe('Expire sous 24 h (le 03/12)');
+    expect(expirationLabel({ antiGaspi: true, expiresInDays: 2 }, refNow)).toBe(
+      'Expire sous 48 h (le 04/12)',
+    );
+    expect(expirationLabel(PRODUCTS[0], refNow)).toBe('');
   });
 });

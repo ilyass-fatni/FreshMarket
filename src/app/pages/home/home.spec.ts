@@ -71,4 +71,32 @@ describe('HomeComponent', () => {
     expect(page.querySelectorAll('app-product-card').length).toBe(0);
     expect(page.textContent).toContain('Aucun produit ne correspond à votre recherche');
   });
+
+  it('filters anti-gaspi products when clicking Anti-Gaspi filter pill', () => {
+    component.products.set([
+      ...MOCK_PRODUCTS,
+      {
+        id: '37',
+        name: 'Panier Anti-Gaspi Fruits',
+        description: 'Fruits à sauver',
+        image: '/images/products/panier-anti-gaspi-fruits.jpg',
+        price: 10,
+        discountPercent: 40,
+        antiGaspi: true,
+        expiresInDays: 1,
+        unit: 'panier',
+        categoryId: '1',
+        stock: 5,
+        origin: 'France',
+      },
+    ]);
+    fixture.detectChanges();
+
+    component.toggleAntiGaspiOnly();
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    expect(page.querySelectorAll('app-product-card').length).toBe(1);
+    expect(page.textContent).toContain('Panier Anti-Gaspi Fruits');
+  });
 });

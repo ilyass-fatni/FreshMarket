@@ -10,6 +10,7 @@ export interface ProductFilter {
   maxPrice: number | null;
   sort: SortOrder;
   promoOnly?: boolean;
+  antiGaspiOnly?: boolean;
 }
 
 export const DEFAULT_PRODUCT_FILTER: ProductFilter = {
@@ -19,6 +20,7 @@ export const DEFAULT_PRODUCT_FILTER: ProductFilter = {
   maxPrice: null,
   sort: 'none',
   promoOnly: false,
+  antiGaspiOnly: false,
 };
 
 /** Normalise le pourcentage de promotion (0 si absent ou invalide). */
@@ -30,6 +32,33 @@ export function discountPercentOf(product: Pick<Product, 'discountPercent'>): nu
 
 export function hasPromo(product: Pick<Product, 'discountPercent'>): boolean {
   return discountPercentOf(product) > 0;
+}
+
+export function isAntiGaspi(product: Pick<Product, 'antiGaspi'>): boolean {
+  return Boolean(product.antiGaspi);
+}
+
+/**
+ * Formate l'indication de date d'expiration très courte pour les produits/paniers anti-gaspi.
+ * Calcule la date relative par rapport à `nowMs` pour rester toujours d'actualité en démonstration.
+ */
+export function expirationLabel(
+  product: Pick<Product, 'antiGaspi' | 'expiresInDays'>,
+  nowMs = Date.now(),
+): string {
+  if (!isAntiGaspi(product)) return '';
+  const rawDays = Number(product.expiresInDays ?? 0);
+  if (Number.isNaN(rawDays) || rawDays <= 0) {
+    return 'DLC très courte';
+  }
+  const days = Math.max(1, Math.round(rawDays));
+  const targetDate = new Date(nowMs + days * 86_400_000);
+  const formattedDate = new Intl.DateTimeFormat('fr-FR', {
+    day: '2-digit',
+    month: '2-digit',
+  }).format(targetDate);
+  const delay = days === 1 ? '24 h' : `${days * 24} h`;
+  return `Expire sous ${delay} (le ${formattedDate})`;
 }
 
 /** Libellé de disponibilité : quantité exacte masquée pour les visiteurs non connectés. */
@@ -54,12 +83,13 @@ export function isDefaultFilter(filter: ProductFilter): boolean {
     filter.minPrice === null &&
     filter.maxPrice === null &&
     filter.sort === 'none' &&
-    !filter.promoOnly
+    !filter.promoOnly &&
+    !filter.antiGaspiOnly
   );
 }
 
 /**
- * Applique recherche par mot-clé, catégorie, promo, intervalle de prix (prix final) puis tri.
+ * Applique recherche par mot-clé, catégorie, promo, anti-gaspi, intervalle de prix (prix final) puis tri.
  * Fonction pure : la liste d'origine n'est jamais modifiée.
  */
 export function filterProducts(products: readonly Product[], filter: ProductFilter): Product[] {
@@ -69,6 +99,7 @@ export function filterProducts(products: readonly Product[], filter: ProductFilt
     const finalPrice = discountedPrice(product);
     if (filter.categoryId && product.categoryId !== filter.categoryId) return false;
     if (filter.promoOnly && !hasPromo(product)) return false;
+    if (filter.antiGaspiOnly && !isAntiGaspi(product)) return false;
     if (filter.minPrice !== null && finalPrice < filter.minPrice) return false;
     if (filter.maxPrice !== null && finalPrice > filter.maxPrice) return false;
     if (term) {

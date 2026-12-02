@@ -142,6 +142,38 @@
     }
 
     <div class="col-12">
+      <div class="p-3 rounded border d-flex flex-wrap align-items-center justify-content-between gap-3" style="background-color: var(--fm-forest-deep);">
+        <div class="form-check form-switch mb-0">
+          <input
+            id="prodAntiGaspi"
+            type="checkbox"
+            class="form-check-input"
+            formControlName="antiGaspi"
+            (change)="onAntiGaspiToggle($any($event.target).checked)">
+          <label for="prodAntiGaspi" class="form-check-label fw-semibold">
+            <i class="bi bi-recycle me-1 fm-price-lime"></i>Panier / lot Anti-Gaspi (DLC très courte, -40 %)
+          </label>
+        </div>
+
+        @if (form.controls.antiGaspi.value) {
+        <div class="d-flex align-items-center gap-2">
+          <label for="prodExpiresIn" class="form-label mb-0 small">Expire dans (jours)</label>
+          <input
+            id="prodExpiresIn"
+            type="number"
+            min="1"
+            max="7"
+            step="1"
+            class="form-control form-control-sm"
+            style="width: 85px;"
+            formControlName="expiresInDays"
+            [class.is-invalid]="hasError('expiresInDays')">
+        </div>
+        }
+      </div>
+    </div>
+
+    <div class="col-12">
       <label for="prodDescription" class="form-label">Description</label>
       <textarea
         id="prodDescription"

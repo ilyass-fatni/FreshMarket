@@ -47,6 +47,12 @@
           </a>
         </li>
 
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/']" [queryParams]="{ antigaspi: '1' }">
+            Anti-Gaspi
+          </a>
+        </li>
+
         @if (auth.isAdmin()) {
         <li class="nav-item">
           <a class="nav-link" routerLink="/admin" routerLinkActive="active">

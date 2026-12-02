@@ -6,13 +6,13 @@ Application e-commerce Angular (fruits, légumes et épices) connectée à une A
 
 ### 1. Catalogue public (`/`, `/products/:id`)
 - Accessible à tous les visiteurs sans authentification.
-- 36 produits (fruits, légumes et épices) illustrés par des images locales stockées dans `public/images/products/`.
-- Affichage des produits sous forme de cartes réutilisables (`ProductCard`) avec image, catégorie, origine, prix/unité, promotions (`-X%` + prix barré) et disponibilité factorisée (`stockLabel` dans `utils/product-filter.ts`) :
+- 40 produits (fruits, légumes, épices et 4 paniers **Anti-Gaspi -40 %**) illustrés par des images locales stockées dans `public/images/products/`.
+- Affichage des produits sous forme de cartes réutilisables (`ProductCard`) avec image, catégorie, origine, prix/unité, promotions (`-X%` + prix barré), badge **Anti-Gaspi** avec date d'expiration très courte (`expirationLabel`) et disponibilité factorisée (`stockLabel` dans `utils/product-filter.ts`) :
   - **Visiteur (non connecté)** : voit uniquement **Disponible** ou **Rupture de stock** (la quantité exacte est masquée).
   - **Client / Administrateur (connecté)** : voit la quantité disponible (`En stock (X)`).
 - Consultation de la fiche détaillée d'un produit (`/products/:id`).
 - Recherche insensible aux accents et à la casse (`normalizeText`).
-- Filtrage par catégorie dynamique (Fruits, Légumes, Épices, et toute catégorie créée par l'administrateur) et filtre rapide **Promotions**.
+- Filtrage par catégorie dynamique (Fruits, Légumes, Épices, et toute catégorie créée par l'administrateur), filtre rapide **Promotions** et filtre **Anti-Gaspi -40 %**.
 - Filtrage par intervalle de prix (`Prix min` / `Prix max`, basé sur le prix après remise) et tri par prix croissant ou décroissant.
 - Pagination des résultats (`PaginationComponent`) et affichage d'un message lorsqu'aucun produit ne correspond.
 
@@ -39,7 +39,7 @@ Application e-commerce Angular (fruits, légumes et épices) connectée à une A
 ## Architecture du projet
 
 ```text
-public/images/products/            # 36 images locales des produits
+public/images/products/            # 40 images locales des produits et paniers anti-gaspi
 src/app/
 ├── core/
 │   └── api-url.ts                 # URL de base de l'API (http://localhost:3000)

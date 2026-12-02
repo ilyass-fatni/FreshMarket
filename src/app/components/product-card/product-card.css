@@ -75,6 +75,28 @@
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
 }
 
+.stage-antigaspi-badge {
+  position: absolute;
+  bottom: 0.6rem;
+  right: 0.6rem;
+  background-color: #14532d;
+  color: var(--fm-lime-gold);
+  border: 1px solid rgba(200, 207, 75, 0.55);
+  font-weight: 700;
+  font-size: 0.74rem;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+}
+
+.antigaspi-expiry {
+  color: #14532d;
+  background-color: rgba(200, 207, 75, 0.25);
+  border: 1px solid rgba(20, 83, 45, 0.22);
+  border-radius: 0.5rem;
+  padding: 0.22rem 0.5rem;
+  font-weight: 600;
+  font-size: 0.75rem;
+}
+
 .product-title {
   font-family: var(--fm-font-display);
   font-size: 1.1rem;

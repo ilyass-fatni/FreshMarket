@@ -75,11 +75,13 @@ export class HomeComponent implements OnInit {
     this.route.queryParamMap.subscribe((params) => {
       const q = params.get('q');
       const promo = params.get('promo');
-      if (q !== null || promo !== null) {
+      const antiGaspi = params.get('antigaspi');
+      if (q !== null || promo !== null || antiGaspi !== null) {
         this.filter.update((current) => ({
           ...current,
           search: q ?? '',
           promoOnly: promo === '1',
+          antiGaspiOnly: antiGaspi === '1',
         }));
         this.currentPage.set(1);
       }
@@ -131,6 +133,10 @@ export class HomeComponent implements OnInit {
 
   togglePromoOnly(): void {
     this.updateFilter({ promoOnly: !this.filter().promoOnly });
+  }
+
+  toggleAntiGaspiOnly(): void {
+    this.updateFilter({ antiGaspiOnly: !this.filter().antiGaspiOnly });
   }
 
   resetFilters(): void {

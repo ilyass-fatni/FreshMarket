@@ -107,7 +107,12 @@
               <div class="d-flex align-items-center gap-3">
                 <img [src]="product.image" [alt]="product.name" class="admin-thumb">
                 <div>
-                  <div class="fw-semibold">{{ product.name }}</div>
+                  <div class="fw-semibold d-flex align-items-center gap-2">
+                    <span>{{ product.name }}</span>
+                    @if (product.antiGaspi) {
+                    <span class="badge fm-badge-lime">Anti-Gaspi</span>
+                    }
+                  </div>
                   <div class="small text-muted">{{ product.origin }} · {{ product.unit }}</div>
                 </div>
               </div>

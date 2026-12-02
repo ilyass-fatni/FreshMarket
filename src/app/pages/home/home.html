@@ -18,6 +18,9 @@
           <button type="button" class="btn btn-fm-gold btn-sm px-3 py-2" (click)="togglePromoOnly(); scrollToCatalog()">
             <i class="bi bi-stars me-1"></i>Voir les promos
           </button>
+          <button type="button" class="btn btn-fm-lime btn-sm px-3 py-2" (click)="toggleAntiGaspiOnly(); scrollToCatalog()">
+            <i class="bi bi-recycle me-1"></i>Paniers Anti-Gaspi (-40%)
+          </button>
         </div>
 
         @if (featuredProducts().length > 0) {
@@ -237,6 +240,13 @@
           [class.active]="filter().promoOnly"
           (click)="togglePromoOnly()">
           <i class="bi bi-percent me-1"></i>Promotions
+        </button>
+        <button
+          type="button"
+          class="btn btn-sm antigaspi-pill"
+          [class.active]="filter().antiGaspiOnly"
+          (click)="toggleAntiGaspiOnly()">
+          <i class="bi bi-recycle me-1"></i>Anti-Gaspi -40%
         </button>
       </div>
 
