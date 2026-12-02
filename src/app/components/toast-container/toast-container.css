@@ -1,0 +1,32 @@
+.toast-stack {
+  position: fixed;
+  right: 1rem;
+  bottom: 1rem;
+  z-index: 1080;
+  max-width: 380px;
+  width: calc(100% - 2rem);
+}
+
+.fm-toast {
+  background-color: var(--fm-forest-deep);
+  color: var(--fm-cream-text);
+  border: 1px solid var(--fm-border-strong);
+  border-left-width: 4px;
+  border-radius: 0.85rem;
+}
+
+.fm-toast-success {
+  border-left-color: var(--fm-lime-gold);
+}
+
+.fm-toast-warning {
+  border-left-color: var(--fm-citrus);
+}
+
+.fm-toast-danger {
+  border-left-color: var(--fm-danger);
+}
+
+.fm-toast-info {
+  border-left-color: var(--fm-cream);
+}

@@ -1,0 +1,53 @@
+.cart-thumb {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #ffffff;
+  background-color: var(--fm-cream);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  flex-shrink: 0;
+}
+
+.cart-product-link {
+  color: var(--fm-cream);
+  transition: color 0.15s ease;
+}
+
+.cart-product-link:hover {
+  color: var(--fm-lime-gold);
+}
+
+.qty-controls {
+  width: 118px;
+}
+
+.payment-summary-box {
+  background-color: var(--fm-forest-deep);
+  border: 1px solid var(--fm-border);
+}
+
+.payment-summary-box .border-top {
+  border-color: var(--fm-border) !important;
+}
+
+.payment-option {
+  background-color: var(--fm-forest-deep);
+  color: var(--fm-cream-text);
+  border: 1px solid var(--fm-border);
+  border-radius: 0.65rem;
+  padding: 0.5rem 0.75rem;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+
+.payment-option:hover {
+  border-color: var(--fm-lime-gold);
+  color: var(--fm-cream);
+}
+
+.payment-option.active {
+  border-color: var(--fm-citrus);
+  background-color: rgba(244, 180, 26, 0.14);
+  color: var(--fm-lime-gold);
+  font-weight: 600;
+}

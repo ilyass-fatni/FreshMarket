@@ -1,0 +1,155 @@
+<div class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <h1 class="h3 fw-bold fm-section-title mb-1">
+        <i class="bi bi-tags me-2"></i>Gestion des catégories
+      </h1>
+      <p class="text-muted small mb-0">
+        Ajoutez, modifiez ou supprimez les catégories du catalogue.
+      </p>
+    </div>
+
+    <div class="d-flex gap-2">
+      <a routerLink="/admin" class="btn btn-fm-pill btn-sm">
+        <i class="bi bi-box-seam me-1"></i>Produits
+      </a>
+      <a routerLink="/admin/categories" class="btn btn-fm-gold btn-sm px-3">
+        <i class="bi bi-tags me-1"></i>Catégories
+      </a>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Formulaire ajout / modification catégorie -->
+    <div class="col-lg-4">
+      <div class="fm-card p-4">
+        <h2 class="h5 fw-bold fm-section-title mb-3">
+          {{ editingCategory() ? 'Modifier la catégorie' : 'Nouvelle catégorie' }}
+        </h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+          <div class="mb-3">
+            <label for="catName" class="form-label">Nom</label>
+            <input
+              id="catName"
+              type="text"
+              class="form-control"
+              formControlName="name"
+              [class.is-invalid]="hasError('name')"
+              (input)="onNameInput($any($event.target).value)"
+              placeholder="Ex : Aromates">
+            @if (hasError('name')) {
+            <div class="invalid-feedback">Le nom doit contenir au moins 2 caractères.</div>
+            }
+          </div>
+
+          <div class="mb-3">
+            <label for="catSlug" class="form-label">Slug (URL)</label>
+            <input
+              id="catSlug"
+              type="text"
+              class="form-control"
+              formControlName="slug"
+              [class.is-invalid]="hasError('slug')"
+              placeholder="aromates">
+            @if (hasError('slug')) {
+            <div class="invalid-feedback">Lettres minuscules, chiffres et tirets uniquement.</div>
+            }
+          </div>
+
+          <div class="mb-4">
+            <label for="catDescription" class="form-label">Description</label>
+            <textarea
+              id="catDescription"
+              rows="3"
+              class="form-control"
+              formControlName="description"
+              [class.is-invalid]="hasError('description')"
+              placeholder="Description courte de la catégorie..."></textarea>
+            @if (hasError('description')) {
+            <div class="invalid-feedback">Description obligatoire (5 caractères min.).</div>
+            }
+          </div>
+
+          <div class="d-flex justify-content-end gap-2">
+            @if (editingCategory()) {
+            <button type="button" class="btn btn-fm-outline btn-sm px-3" (click)="cancelEdit()">
+              Annuler
+            </button>
+            }
+            <button type="submit" class="btn btn-fm-gold btn-sm px-3" [disabled]="submitting()">
+              {{ editingCategory() ? 'Enregistrer' : 'Ajouter' }}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Liste des catégories -->
+    <div class="col-lg-8">
+      <div class="fm-card overflow-hidden">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+              <tr>
+                <th>Catégorie</th>
+                <th>Description</th>
+                <th class="text-center">Produits</th>
+                <th class="text-end">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (category of categories(); track category.id) {
+              <tr>
+                <td>
+                  <div class="fw-semibold">{{ category.name }}</div>
+                  <div class="small text-muted">/{{ category.slug }}</div>
+                </td>
+                <td class="small text-muted">{{ category.description }}</td>
+                <td class="text-center">
+                  <span class="badge fm-badge-lime px-3 py-1">
+                    {{ countFor(category.id) }}
+                  </span>
+                </td>
+                <td class="text-end">
+                  <div class="d-inline-flex gap-1">
+                    <button
+                      type="button"
+                      class="btn btn-fm-outline btn-sm"
+                      (click)="startEdit(category)"
+                      title="Modifier">
+                      <i class="bi bi-pencil"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-fm-danger btn-sm"
+                      (click)="askDelete(category)"
+                      title="Supprimer">
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </div>
+                </td>
+              </tr>
+              } @empty {
+              <tr>
+                <td colspan="4" class="text-center text-muted py-4">
+                  Aucune catégorie enregistrée.
+                </td>
+              </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<app-confirm-modal
+  [open]="categoryToDelete() !== null"
+  title="Supprimer la catégorie"
+  [message]="'Supprimer la catégorie « ' + (categoryToDelete()?.name ?? '') + ' » ?'"
+  confirmLabel="Supprimer"
+  (confirmed)="confirmDelete()"
+  (cancelled)="cancelDelete()">
+</app-confirm-modal>

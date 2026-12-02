@@ -1,0 +1,33 @@
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h1 class="h3 fw-bold fm-section-title mb-1">
+        {{ isEditMode() ? 'Modifier un produit' : 'Ajouter un nouveau produit' }}
+      </h1>
+      <p class="text-muted small mb-0">
+        Formulaire partagé pour la création et la mise à jour du catalogue.
+      </p>
+    </div>
+
+    <a routerLink="/admin" class="btn btn-fm-pill btn-sm">
+      <i class="bi bi-arrow-left me-1"></i>Retour aux produits
+    </a>
+  </div>
+
+  <div class="fm-card p-4">
+    @if (isLoading()) {
+    <div class="text-center py-4">
+      <div class="spinner-border" style="color: var(--fm-citrus);" role="status"></div>
+    </div>
+    } @else {
+    <app-product-form
+      [product]="product()"
+      [categories]="categories()"
+      [submitting]="submitting()"
+      [submitLabel]="isEditMode() ? 'Enregistrer les modifications' : 'Ajouter le produit'"
+      (save)="onSave($event)"
+      (cancelled)="onCancel()">
+    </app-product-form>
+    }
+  </div>
+</div>

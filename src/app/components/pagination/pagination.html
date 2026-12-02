@@ -1,0 +1,29 @@
+@if (totalPages > 1) {
+<nav class="d-flex flex-wrap justify-content-between align-items-center gap-3 mt-4" aria-label="Pagination du catalogue">
+  <span class="text-muted small">
+    Page {{ currentPage }} sur {{ totalPages }} ({{ totalItems }} produit(s))
+  </span>
+
+  <ul class="pagination pagination-sm mb-0">
+    <li class="page-item" [class.disabled]="currentPage === 1">
+      <button type="button" class="page-link" (click)="goTo(currentPage - 1)" [disabled]="currentPage === 1">
+        Précédent
+      </button>
+    </li>
+
+    @for (page of pages; track page) {
+    <li class="page-item" [class.active]="page === currentPage">
+      <button type="button" class="page-link" (click)="goTo(page)">
+        {{ page }}
+      </button>
+    </li>
+    }
+
+    <li class="page-item" [class.disabled]="currentPage === totalPages">
+      <button type="button" class="page-link" (click)="goTo(currentPage + 1)" [disabled]="currentPage === totalPages">
+        Suivant
+      </button>
+    </li>
+  </ul>
+</nav>
+}

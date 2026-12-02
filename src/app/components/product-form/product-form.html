@@ -1,0 +1,170 @@
+<form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+  <div class="row g-3">
+    <div class="col-md-6">
+      <label for="prodName" class="form-label">Nom du produit</label>
+      <input
+        id="prodName"
+        type="text"
+        class="form-control"
+        formControlName="name"
+        [class.is-invalid]="hasError('name')"
+        placeholder="Ex : Pomme Golden">
+      @if (hasError('name')) {
+      <div class="invalid-feedback">Veuillez saisir un nom d'au moins 2 caractères.</div>
+      }
+    </div>
+
+    <div class="col-md-3">
+      <label for="prodCategory" class="form-label">Catégorie</label>
+      <select
+        id="prodCategory"
+        class="form-select"
+        formControlName="categoryId"
+        [class.is-invalid]="hasError('categoryId')">
+        <option value="" disabled>Choisir...</option>
+        @for (category of categories; track category.id) {
+        <option [value]="category.id">{{ category.name }}</option>
+        }
+      </select>
+      @if (hasError('categoryId')) {
+      <div class="invalid-feedback">Catégorie obligatoire.</div>
+      }
+    </div>
+
+    <div class="col-md-3">
+      <label for="prodOrigin" class="form-label">Origine</label>
+      <input
+        id="prodOrigin"
+        type="text"
+        class="form-control"
+        formControlName="origin"
+        [class.is-invalid]="hasError('origin')"
+        placeholder="Ex : France">
+      @if (hasError('origin')) {
+      <div class="invalid-feedback">Origine obligatoire (2 caractères min.).</div>
+      }
+    </div>
+
+    <div class="col-md-3">
+      <label for="prodPrice" class="form-label">Prix (€)</label>
+      <input
+        id="prodPrice"
+        type="number"
+        step="0.01"
+        min="0.01"
+        class="form-control"
+        formControlName="price"
+        [class.is-invalid]="hasError('price')">
+      @if (hasError('price')) {
+      <div class="invalid-feedback">Le prix doit être supérieur à 0.</div>
+      }
+    </div>
+
+    <div class="col-md-3">
+      <label for="prodDiscount" class="form-label">Promotion (%)</label>
+      <input
+        id="prodDiscount"
+        type="number"
+        step="1"
+        min="0"
+        max="90"
+        class="form-control"
+        formControlName="discountPercent"
+        [class.is-invalid]="hasError('discountPercent')">
+      @if (hasError('discountPercent')) {
+      <div class="invalid-feedback">Pourcentage entier entre 0 et 90.</div>
+      } @else if (form.controls.discountPercent.value > 0 && form.controls.price.value > 0) {
+      <div class="form-text fm-price-lime fw-semibold">
+        Prix après remise : {{ previewFinalPrice | number:'1.2-2' }} €
+      </div>
+      }
+    </div>
+
+    <div class="col-md-3">
+      <label for="prodUnit" class="form-label">Unité</label>
+      <input
+        id="prodUnit"
+        type="text"
+        list="unitSuggestions"
+        class="form-control"
+        formControlName="unit"
+        [class.is-invalid]="hasError('unit')"
+        placeholder="kg, pièce, sachet...">
+      <datalist id="unitSuggestions">
+        <option value="kg"></option>
+        <option value="pièce"></option>
+        <option value="barquette"></option>
+        <option value="sachet"></option>
+        <option value="pot"></option>
+        <option value="boîte"></option>
+      </datalist>
+      @if (hasError('unit')) {
+      <div class="invalid-feedback">L'unité est obligatoire.</div>
+      }
+    </div>
+
+    <div class="col-md-3">
+      <label for="prodStock" class="form-label">Stock disponible</label>
+      <input
+        id="prodStock"
+        type="number"
+        min="0"
+        step="1"
+        class="form-control"
+        formControlName="stock"
+        [class.is-invalid]="hasError('stock')">
+      @if (hasError('stock')) {
+      <div class="invalid-feedback">Le stock doit être un entier positif ou nul.</div>
+      }
+    </div>
+
+    <div class="col-12">
+      <label for="prodImage" class="form-label">URL ou chemin de l'image</label>
+      <input
+        id="prodImage"
+        type="text"
+        class="form-control"
+        formControlName="image"
+        [class.is-invalid]="hasError('image')"
+        placeholder="https://... ou /images/products/pomme-golden.jpg">
+      @if (hasError('image')) {
+      <div class="invalid-feedback">Veuillez fournir une URL http(s)://... ou un chemin local /images/... valide.</div>
+      }
+    </div>
+
+    @if (form.controls.image.valid && form.controls.image.value) {
+    <div class="col-12">
+      <div class="d-flex align-items-center gap-3 p-2 rounded border" style="background-color: var(--fm-forest-deep);">
+        <img [src]="form.controls.image.value" alt="Aperçu produit" class="preview-thumb">
+        <span class="small text-muted">Aperçu de l'image</span>
+      </div>
+    </div>
+    }
+
+    <div class="col-12">
+      <label for="prodDescription" class="form-label">Description</label>
+      <textarea
+        id="prodDescription"
+        rows="3"
+        class="form-control"
+        formControlName="description"
+        [class.is-invalid]="hasError('description')"
+        placeholder="Décrivez le produit..."></textarea>
+      @if (hasError('description')) {
+      <div class="invalid-feedback">Veuillez saisir une description d'au moins 5 caractères.</div>
+      }
+    </div>
+  </div>
+
+  <div class="d-flex justify-content-end gap-2 mt-4 pt-3 border-top">
+    <button type="button" class="btn btn-fm-outline px-4" (click)="onCancel()" [disabled]="submitting">
+      Annuler
+    </button>
+    <button type="submit" class="btn btn-fm-gold px-4" [disabled]="submitting">
+      @if (submitting) {
+      <span class="spinner-border spinner-border-sm me-1" role="status" aria-hidden="true"></span>
+      }
+      {{ submitLabel }}
+    </button>
+  </div>
+</form>

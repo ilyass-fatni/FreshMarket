@@ -1,59 +1,99 @@
-# FreshMarket
+# FreshMarket — Plateforme e-commerce Angular
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
+Application e-commerce Angular (fruits, légumes et épices) connectée à une API REST locale simulée par `json-server`.
 
-## Development server
+## Fonctionnalités réalisées
 
-To start a local development server, run:
+### 1. Catalogue public (`/`, `/products/:id`)
+- Accessible à tous les visiteurs sans authentification.
+- 36 produits (fruits, légumes et épices) illustrés par des images locales stockées dans `public/images/products/`.
+- Affichage des produits sous forme de cartes réutilisables (`ProductCard`) avec image, catégorie, origine, prix/unité, promotions (`-X%` + prix barré) et disponibilité factorisée (`stockLabel` dans `utils/product-filter.ts`) :
+  - **Visiteur (non connecté)** : voit uniquement **Disponible** ou **Rupture de stock** (la quantité exacte est masquée).
+  - **Client / Administrateur (connecté)** : voit la quantité disponible (`En stock (X)`).
+- Consultation de la fiche détaillée d'un produit (`/products/:id`).
+- Recherche insensible aux accents et à la casse (`normalizeText`).
+- Filtrage par catégorie dynamique (Fruits, Légumes, Épices, et toute catégorie créée par l'administrateur) et filtre rapide **Promotions**.
+- Filtrage par intervalle de prix (`Prix min` / `Prix max`, basé sur le prix après remise) et tri par prix croissant ou décroissant.
+- Pagination des résultats (`PaginationComponent`) et affichage d'un message lorsqu'aucun produit ne correspond.
 
-```bash
-ng serve
+### 2. Authentification, inscription, rôles et Guards (`/login`, `/register`)
+- Distinction des rôles `client` et `admin` via `AuthService`.
+- **Connexion** et **Inscription client** (`Nom d'utilisateur`, `Adresse email`, `Mot de passe`) accessibles via les onglets dédiés de `/login` ou la route `/register`, avec sauvegarde du nouveau client dans `db.json` et connexion automatique.
+- Validation des formulaires réactifs (`ReactiveFormsModule`).
+- Persistance de la session dans `localStorage` (`freshmarket.session`) après actualisation de la page.
+- Barre de navigation (`NavbarComponent`) adaptée au rôle et à l'état de connexion avec bouton **Déconnexion**.
+- Protection des routes avec `adminGuard`, `clientGuard` et `guestGuard` (`auth.guard.ts`) et redirection automatique des utilisateurs non autorisés.
+
+### 3. Espace administrateur (`/admin`, `/admin/products/new`, `/admin/products/:id/edit`, `/admin/categories`)
+- Liste des produits avec statistiques, filtre, ajustement rapide en ligne du prix, de la promotion (`%`) et du stock, et suppression après confirmation (`ConfirmModalComponent`).
+- **Composant formulaire unique réutilisable (DRY)** : `ProductFormComponent` sert à la fois à l'ajout et à la modification des produits (incluant la gestion de `Promotion (%)`) via `AdminProductFormPageComponent`.
+- Gestion complète des catégories (ajout, modification, suppression protégée si des produits sont associés).
+
+### 4. Bonus : Panier client, paiement simulé & persistance par utilisateur (`/cart`)
+- Ajout au panier (limité au stock disponible), modification des quantités, suppression d'un article, vidage avec confirmation, calcul des sous-totaux et du montant total.
+- Pop-up **« Passer au paiement »** (simulation de règlement par carte bancaire ou paiement à la livraison) lors de la validation de la commande via `ConfirmModalComponent`.
+- Persistance du panier dans `db.json` (`carts` associés à `userId`) : chaque client retrouve son panier après déconnexion, reconnexion ou actualisation.
+
+---
+
+## Architecture du projet
+
+```text
+public/images/products/            # 36 images locales des produits
+src/app/
+├── core/
+│   └── api-url.ts                 # URL de base de l'API (http://localhost:3000)
+├── models/                        # Interfaces TypeScript (Product, Category, User, Cart)
+├── utils/                         # Fonctions pures (normalisation, slugify, filtres, stockLabel, pagination)
+├── services/                      # AuthService, ProductService, CategoryService, CartService, ToastService
+├── guards/
+│   └── auth.guard.ts              # adminGuard, clientGuard, guestGuard, authGuard
+├── components/                    # Composants réutilisables (Navbar, ProductCard, ProductForm, Pagination, ConfirmModal, ToastContainer)
+└── pages/                         # HomeComponent, ProductDetailComponent, LoginComponent (/login & /register), CartComponent, Admin*
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+---
 
-## Code scaffolding
+## Installation et lancement
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
+### 1. Installer les dépendances
 ```bash
-ng generate component component-name
+npm install
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+### 2. Lancer le serveur API (`json-server`) sur le port `3000`
+Dans un premier terminal à la racine du projet :
+```bash
+npm run api
+```
+*(Équivalent à `npx json-server db.json --port 3000`.)*
+
+### 3. Lancer l'application Angular
+Dans un second terminal à la racine du projet :
+```bash
+npm start
+```
+*(Équivalent à `ng serve`.)*
+
+Ouvrez ensuite votre navigateur sur `http://localhost:4200/`.
+
+---
+
+## Comptes de démonstration (`db.json`)
+
+| Rôle | Email | Mot de passe |
+| :--- | :--- | :--- |
+| **Administrateur** | `admin@freshmarket.fr` | `Admin123` |
+| **Client 1** *(panier pré-rempli)* | `camille.martin@mail.fr` | `Client123!` |
+| **Client 2** | `lucas.bernard@mail.fr` | `Client123!` |
+
+*(La page `/login` propose également des boutons **Remplir** pour tester rapidement chaque compte.)*
+
+---
+
+## Build et tests
 
 ```bash
-ng generate --help
+npm run build
+npm test
 ```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.

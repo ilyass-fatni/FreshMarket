@@ -1,0 +1,24 @@
+.page-item.active .page-link {
+  background-color: var(--fm-citrus);
+  border-color: var(--fm-citrus);
+  color: var(--fm-ink);
+  font-weight: 700;
+}
+
+.page-link {
+  background-color: var(--fm-forest-surface);
+  border-color: var(--fm-border);
+  color: var(--fm-cream);
+}
+
+.page-link:hover {
+  background-color: var(--fm-forest-elevated);
+  border-color: var(--fm-citrus);
+  color: var(--fm-lime-gold);
+}
+
+.page-item.disabled .page-link {
+  background-color: var(--fm-forest-deep);
+  border-color: var(--fm-border);
+  color: rgba(243, 238, 217, 0.35);
+}

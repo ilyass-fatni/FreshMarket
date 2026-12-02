@@ -1,0 +1,30 @@
+.auth-mode-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.4rem;
+  padding: 0.3rem;
+  background-color: var(--fm-forest-deep);
+  border: 1px solid var(--fm-border);
+  border-radius: 999px;
+}
+
+.auth-mode-tab {
+  border: none;
+  background: transparent;
+  color: var(--fm-text-muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 0.75rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.auth-mode-tab:hover {
+  color: var(--fm-cream);
+}
+
+.auth-mode-tab.active {
+  background-color: var(--fm-citrus);
+  color: var(--fm-ink);
+}

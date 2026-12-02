@@ -1,0 +1,51 @@
+import { CommonModule } from '@angular/common';
+import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { Product } from '../../models/product';
+import { AuthService } from '../../services/auth';
+import { CategoryService } from '../../services/category';
+import { discountPercentOf, discountedPrice, hasPromo, stockLabel } from '../../utils/product-filter';
+
+@Component({
+  selector: 'app-product-card',
+  standalone: true,
+  imports: [CommonModule, RouterLink],
+  templateUrl: './product-card.html',
+  styleUrl: './product-card.css',
+})
+export class ProductCard {
+  readonly auth = inject(AuthService);
+  private readonly categoryService = inject(CategoryService);
+
+  @Input({ required: true }) product!: Product;
+  @Input() cartQuantity = 0;
+
+  @Output() addToCart = new EventEmitter<Product>();
+
+  imageFailed = false;
+
+  get categoryName(): string {
+    return this.categoryService.nameOf(this.product.categoryId);
+  }
+
+  get promoActive(): boolean {
+    return hasPromo(this.product);
+  }
+
+  get discountPercent(): number {
+    return discountPercentOf(this.product);
+  }
+
+  get finalPrice(): number {
+    return discountedPrice(this.product);
+  }
+
+  /** Visiteur : « Disponible » / « Rupture de stock » uniquement ; Client & Admin : quantité visible. */
+  get stockLabel(): string {
+    return stockLabel(this.product.stock, this.auth.isAuthenticated());
+  }
+
+  onAddToCart(): void {
+    this.addToCart.emit(this.product);
+  }
+}

@@ -1,0 +1,94 @@
+import { CommonModule } from '@angular/common';
+import { Component, OnInit, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
+import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { switchMap } from 'rxjs';
+import { Product } from '../../models/product';
+import { AuthService } from '../../services/auth';
+import { CartService } from '../../services/cart';
+import { CategoryService } from '../../services/category';
+import { ProductService } from '../../services/product';
+import { ToastService } from '../../services/toast';
+import {
+  discountPercentOf,
+  discountedPrice,
+  hasPromo,
+  stockLabel as formatStockLabel,
+} from '../../utils/product-filter';
+
+@Component({
+  selector: 'app-product-detail',
+  standalone: true,
+  imports: [CommonModule, FormsModule, RouterLink],
+  templateUrl: './product-detail.html',
+  styleUrl: './product-detail.css',
+})
+export class ProductDetailComponent implements OnInit {
+  private readonly route = inject(ActivatedRoute);
+  private readonly router = inject(Router);
+  private readonly productService = inject(ProductService);
+  private readonly categoryService = inject(CategoryService);
+  readonly auth = inject(AuthService);
+  readonly cart = inject(CartService);
+  private readonly toast = inject(ToastService);
+
+  readonly product = signal<Product | null>(null);
+  readonly isLoading = signal(true);
+  readonly notFound = signal(false);
+  readonly quantity = signal(1);
+  imageFailed = false;
+
+  readonly hasPromo = hasPromo;
+  readonly discountPercentOf = discountPercentOf;
+  readonly discountedPrice = discountedPrice;
+
+  ngOnInit(): void {
+    this.categoryService.ensureLoaded();
+
+    this.route.paramMap
+      .pipe(
+        switchMap((params) => {
+          this.isLoading.set(true);
+          this.notFound.set(false);
+          this.imageFailed = false;
+          this.quantity.set(1);
+          const id = params.get('id') ?? '';
+          return this.productService.getProductById(id);
+        }),
+      )
+      .subscribe({
+        next: (product) => {
+          this.product.set(product);
+          this.isLoading.set(false);
+        },
+        error: () => {
+          this.product.set(null);
+          this.notFound.set(true);
+          this.isLoading.set(false);
+        },
+      });
+  }
+
+  categoryName(categoryId: string): string {
+    return this.categoryService.nameOf(categoryId);
+  }
+
+  /** Visiteur : n'affiche jamais la quantité exacte en stock. */
+  stockLabel(item: Product): string {
+    return formatStockLabel(item.stock, this.auth.isAuthenticated());
+  }
+
+  setQuantity(raw: number, maxStock: number): void {
+    const clamped = Math.max(1, Math.min(Math.floor(Number(raw) || 1), Math.max(1, maxStock)));
+    this.quantity.set(clamped);
+  }
+
+  addToCart(product: Product): void {
+    if (!this.auth.isAuthenticated()) {
+      this.toast.show('Connectez-vous en tant que client pour ajouter des produits au panier.', 'info');
+      this.router.navigate(['/login'], { queryParams: { redirect: `/products/${product.id}` } });
+      return;
+    }
+    this.cart.addAndNotify(product, this.quantity());
+  }
+}

@@ -1,0 +1,108 @@
+<nav class="navbar navbar-expand-lg navbar-dark fm-navbar sticky-top">
+  <div class="container py-1">
+    <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
+      <!-- Rosette florale inspirée de la maquette -->
+      <svg width="34" height="34" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <g fill="#f7f0d4">
+          <ellipse cx="20" cy="7.5" rx="3.3" ry="5.5" />
+          <ellipse cx="20" cy="32.5" rx="3.3" ry="5.5" />
+          <ellipse cx="7.5" cy="20" rx="5.5" ry="3.3" />
+          <ellipse cx="32.5" cy="20" rx="5.5" ry="3.3" />
+          <ellipse cx="11.2" cy="11.2" rx="3.3" ry="5.5" transform="rotate(-45 11.2 11.2)" />
+          <ellipse cx="28.8" cy="28.8" rx="3.3" ry="5.5" transform="rotate(-45 28.8 28.8)" />
+          <ellipse cx="28.8" cy="11.2" rx="3.3" ry="5.5" transform="rotate(45 28.8 11.2)" />
+          <ellipse cx="11.2" cy="28.8" rx="3.3" ry="5.5" transform="rotate(45 11.2 28.8)" />
+        </g>
+        <circle cx="20" cy="20" r="3.4" fill="#f4b41a" />
+      </svg>
+      <span class="brand-wordmark">FreshMarket</span>
+    </a>
+
+    <button
+      class="navbar-toggler border-0"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#freshMarketNav"
+      aria-controls="freshMarketNav"
+      aria-expanded="false"
+      aria-label="Afficher le menu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="freshMarketNav">
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+        <li class="nav-item">
+          <a
+            class="nav-link"
+            routerLink="/"
+            routerLinkActive="active"
+            [routerLinkActiveOptions]="{ exact: true }">
+            Boutique
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" [routerLink]="['/']" [queryParams]="{ promo: '1' }">
+            Promotions
+          </a>
+        </li>
+
+        @if (auth.isAdmin()) {
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/admin" routerLinkActive="active">
+            Administration
+          </a>
+        </li>
+        }
+
+        @if (auth.isClient()) {
+        <li class="nav-item">
+          <a class="nav-link d-flex align-items-center gap-1" routerLink="/cart" routerLinkActive="active">
+            <i class="bi bi-cart3"></i>
+            <span>Panier</span>
+            @if (cart.itemCount() > 0) {
+            <span class="badge rounded-pill fm-cart-badge ms-1">
+              {{ cart.itemCount() }}
+            </span>
+            }
+          </a>
+        </li>
+        }
+      </ul>
+
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        <form class="nav-search-pill" (ngSubmit)="onSearchSubmit()">
+          <input
+            type="search"
+            class="nav-search-input"
+            placeholder="Rechercher un fruit, épice..."
+            aria-label="Rechercher un produit"
+            [ngModel]="searchTerm()"
+            (ngModelChange)="searchTerm.set($event)"
+            name="navSearch">
+          <button type="submit" class="nav-search-btn" aria-label="Lancer la recherche">
+            <i class="bi bi-search"></i>
+          </button>
+        </form>
+
+        @if (auth.currentUser(); as user) {
+        <span class="navbar-text small d-flex align-items-center gap-1 user-pill">
+          <i class="bi bi-person-circle text-warning"></i>
+          <span>{{ user.username || user.firstName }}</span>
+          <span class="badge role-tag text-uppercase">{{ user.role }}</span>
+        </span>
+        <button type="button" class="btn btn-fm-pill btn-sm" (click)="logout()">
+          <i class="bi bi-box-arrow-right me-1"></i>Déconnexion
+        </button>
+        } @else {
+        <a class="btn btn-fm-outline btn-sm px-3" routerLink="/register">
+          <i class="bi bi-person-plus me-1"></i>Inscription
+        </a>
+        <a class="btn btn-fm-gold btn-sm px-3" routerLink="/login">
+          <i class="bi bi-person me-1"></i>Connexion
+        </a>
+        }
+      </div>
+    </div>
+  </div>
+</nav>

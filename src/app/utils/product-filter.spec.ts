@@ -1,0 +1,92 @@
+import { Product } from '../models/product';
+import {
+  DEFAULT_PRODUCT_FILTER,
+  discountedPrice,
+  filterProducts,
+  hasPromo,
+  pageCount,
+  paginate,
+  stockLabel,
+} from './product-filter';
+import { normalizeText, slugify } from './text';
+
+const PRODUCTS: Product[] = [
+  {
+    id: '1',
+    name: 'Pomme Golden',
+    description: 'Pomme sucrée',
+    image: 'https://example.com/1.jpg',
+    price: 10,
+    discountPercent: 50,
+    unit: 'kg',
+    categoryId: '1',
+    stock: 10,
+    origin: 'France',
+  },
+  {
+    id: '2',
+    name: 'Épice Safran',
+    description: 'Safran pur',
+    image: 'https://example.com/2.jpg',
+    price: 12.5,
+    unit: 'boîte',
+    categoryId: '3',
+    stock: 4,
+    origin: 'Iran',
+  },
+  {
+    id: '3',
+    name: 'Carotte',
+    description: 'Carotte croquante',
+    image: 'https://example.com/3.jpg',
+    price: 1.5,
+    unit: 'kg',
+    categoryId: '2',
+    stock: 50,
+    origin: 'France',
+  },
+];
+
+describe('text & product-filter utils', () => {
+  it('normalizes accents and generates slugs', () => {
+    expect(normalizeText('Épices d’Été')).toBe('epices d’ete');
+    expect(slugify('Épices & aromates')).toBe('epices-aromates');
+  });
+
+  it('computes promotions and discounted prices', () => {
+    expect(hasPromo(PRODUCTS[0])).toBe(true);
+    expect(discountedPrice(PRODUCTS[0])).toBe(5);
+    expect(hasPromo(PRODUCTS[1])).toBe(false);
+    expect(discountedPrice(PRODUCTS[1])).toBe(12.5);
+  });
+
+  it('filters by keyword, promoOnly, discounted price range and sort', () => {
+    const byKeyword = filterProducts(PRODUCTS, { ...DEFAULT_PRODUCT_FILTER, search: 'epice' });
+    expect(byKeyword.map((p) => p.id)).toEqual(['2']);
+
+    const promos = filterProducts(PRODUCTS, { ...DEFAULT_PRODUCT_FILTER, promoOnly: true });
+    expect(promos.map((p) => p.id)).toEqual(['1']);
+
+    // Pomme Golden passe à 5 € après remise : incluse dans [2, 10]
+    const byDiscountedPrice = filterProducts(PRODUCTS, {
+      ...DEFAULT_PRODUCT_FILTER,
+      minPrice: 2,
+      maxPrice: 10,
+      sort: 'price-asc',
+    });
+    expect(byDiscountedPrice.map((p) => p.id)).toEqual(['1']);
+  });
+
+  it('paginates results cleanly', () => {
+    expect(pageCount(9, 4)).toBe(3);
+    expect(pageCount(0, 8)).toBe(1);
+    expect(paginate([1, 2, 3, 4, 5], 2, 2)).toEqual([3, 4]);
+  });
+
+  it('formats stock label according to authentication state', () => {
+    expect(stockLabel(0, false)).toBe('Rupture de stock');
+    expect(stockLabel(0, true)).toBe('Rupture de stock');
+    expect(stockLabel(12, false)).toBe('Disponible');
+    expect(stockLabel(12, true)).toBe('En stock (12)');
+  });
+});

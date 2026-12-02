@@ -1,0 +1,50 @@
+.confirm-backdrop {
+  position: fixed;
+  inset: 0;
+  background-color: rgba(4, 24, 20, 0.72);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  z-index: 1060;
+}
+
+.confirm-dialog {
+  background-color: var(--fm-forest-surface);
+  color: var(--fm-cream-text);
+  border: 1px solid var(--fm-border-strong);
+  border-top: 4px solid var(--fm-citrus);
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 440px;
+  box-shadow: 0 1rem 2.5rem rgba(0, 0, 0, 0.45);
+  overflow: hidden;
+}
+
+.confirm-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.25rem;
+  background-color: var(--fm-forest-deep);
+  color: var(--fm-lime-gold);
+  border-bottom: 1px solid var(--fm-border);
+}
+
+.confirm-header .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+.confirm-body {
+  padding: 1.25rem;
+}
+
+.confirm-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.5rem;
+  padding: 0.85rem 1.25rem;
+  background-color: var(--fm-forest-deep);
+  border-top: 1px solid var(--fm-border);
+}

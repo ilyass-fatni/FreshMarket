@@ -1,0 +1,299 @@
+<!-- Hero éditorial inspiré de la maquette -->
+<section class="hero-showcase py-5">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <!-- Colonne gauche : titre Serif, accroche, bouton pilule + 4 mini-cartes circulaires -->
+      <div class="col-lg-6">
+        <h1 class="hero-title mb-3">
+          Des Saveurs Qui Vous<br>Aiment en Retour !
+        </h1>
+        <p class="hero-subtitle mb-4">
+          Fruits gorgés de soleil, légumes croquants et épices rares récoltés à maturité pour sublimer chaque assiette.
+        </p>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
+          <button type="button" class="btn btn-fm-pill" (click)="scrollToCatalog()">
+            Commander maintenant
+          </button>
+          <button type="button" class="btn btn-fm-gold btn-sm px-3 py-2" (click)="togglePromoOnly(); scrollToCatalog()">
+            <i class="bi bi-stars me-1"></i>Voir les promos
+          </button>
+        </div>
+
+        @if (featuredProducts().length > 0) {
+        <div class="mini-showcase-grid">
+          @for (item of featuredProducts(); track item.id) {
+          <a [routerLink]="['/products', item.id]" class="mini-showcase-card text-decoration-none">
+            <div class="mini-cream-box">
+              @if (hasPromo(item)) {
+              <span class="mini-promo-tag">-{{ discountPercentOf(item) }}%</span>
+              }
+              <img [src]="item.image" [alt]="item.name" class="mini-circle-img">
+            </div>
+            <div class="mini-price-bar">
+              <i class="bi bi-cart3 me-1"></i>
+              <span>{{ discountedPrice(item) | number:'1.2-2' }} €</span>
+            </div>
+          </a>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Colonne droite : anneau solaire doré + agrumes flottants -->
+      <div class="col-lg-6 d-flex justify-content-center">
+        <div class="hero-art-stage">
+          <!-- Étoile rayonnante gauche -->
+          <svg class="sparkle-burst" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <g stroke="#f7f0d4" stroke-width="1.6" stroke-linecap="round">
+              <line x1="32" y1="4" x2="32" y2="60" />
+              <line x1="4" y1="32" x2="60" y2="32" />
+              <line x1="12" y1="12" x2="52" y2="52" />
+              <line x1="52" y1="12" x2="12" y2="52" />
+              <line x1="21" y1="6" x2="43" y2="58" />
+              <line x1="43" y1="6" x2="21" y2="58" />
+              <line x1="6" y1="21" x2="58" y2="43" />
+              <line x1="58" y1="21" x2="6" y2="43" />
+            </g>
+            <circle cx="32" cy="32" r="4.5" fill="#062c25" />
+          </svg>
+
+          <!-- Anneau solaire pointillé doré -->
+          <div class="citrus-sunburst-ring" aria-hidden="true"></div>
+
+          <!-- Tranches d'orange et feuilles botaniques flottantes -->
+          <svg class="hero-citrus-svg" viewBox="0 0 360 400" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4e8c2b" />
+                <stop offset="100%" stop-color="#1e4616" />
+              </linearGradient>
+              <radialGradient id="orangePulp" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#ffd147" />
+                <stop offset="70%" stop-color="#f7941d" />
+                <stop offset="100%" stop-color="#e36414" />
+              </radialGradient>
+              <linearGradient id="rindGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ffb703" />
+                <stop offset="100%" stop-color="#fb8500" />
+              </linearGradient>
+            </defs>
+
+            <!-- Feuille haute gauche -->
+            <path d="M115 80 C70 60, 48 100, 74 145 C106 138, 128 112, 115 80 Z" fill="url(#leafGrad)" />
+            <path d="M74 145 C88 122, 102 100, 115 80" stroke="#98c964" stroke-width="2" />
+
+            <!-- Tranche 1 (sommet) -->
+            <g transform="translate(185 88) rotate(-8)">
+              <ellipse cx="0" cy="14" rx="68" ry="38" fill="url(#rindGrad)" />
+              <ellipse cx="0" cy="0" rx="66" ry="34" fill="#ffe8a3" />
+              <ellipse cx="0" cy="0" rx="58" ry="28" fill="url(#orangePulp)" />
+              <g stroke="#fff3c4" stroke-width="2.5">
+                <line x1="0" y1="-26" x2="0" y2="26" />
+                <line x1="-54" y1="0" x2="54" y2="0" />
+                <line x1="-40" y1="-18" x2="40" y2="18" />
+                <line x1="40" y1="-18" x2="-40" y2="18" />
+              </g>
+            </g>
+
+            <!-- Tranche 2 (milieu) -->
+            <g transform="translate(172 178) rotate(12)">
+              <ellipse cx="0" cy="16" rx="74" ry="42" fill="url(#rindGrad)" />
+              <ellipse cx="0" cy="0" rx="72" ry="38" fill="#ffe8a3" />
+              <ellipse cx="0" cy="0" rx="63" ry="31" fill="url(#orangePulp)" />
+              <g stroke="#fff3c4" stroke-width="2.6">
+                <line x1="0" y1="-29" x2="0" y2="29" />
+                <line x1="-59" y1="0" x2="59" y2="0" />
+                <line x1="-44" y1="-20" x2="44" y2="20" />
+                <line x1="44" y1="-20" x2="-44" y2="20" />
+              </g>
+            </g>
+
+            <!-- Tranche 3 (bas) -->
+            <g transform="translate(188 272) rotate(-10)">
+              <ellipse cx="0" cy="16" rx="76" ry="44" fill="url(#rindGrad)" />
+              <ellipse cx="0" cy="0" rx="74" ry="40" fill="#ffe8a3" />
+              <ellipse cx="0" cy="0" rx="65" ry="33" fill="url(#orangePulp)" />
+              <g stroke="#fff3c4" stroke-width="2.6">
+                <line x1="0" y1="-31" x2="0" y2="31" />
+                <line x1="-61" y1="0" x2="61" y2="0" />
+                <line x1="-46" y1="-21" x2="46" y2="21" />
+                <line x1="46" y1="-21" x2="-46" y2="21" />
+              </g>
+            </g>
+
+            <!-- Feuille droite basse -->
+            <path d="M242 290 C285 260, 315 295, 290 342 C258 336, 236 316, 242 290 Z" fill="url(#leafGrad)" />
+            <path d="M290 342 C276 322, 260 304, 242 290" stroke="#98c964" stroke-width="2" />
+
+            <!-- Quartier inférieur -->
+            <path d="M108 345 C140 375, 200 372, 224 334 C192 346, 146 348, 108 345 Z" fill="url(#rindGrad)" />
+            <path d="M114 342 C145 362, 194 358, 218 334 C186 342, 145 344, 114 342 Z" fill="url(#orangePulp)" />
+          </svg>
+
+          <!-- Étoile 4 branches bas droite -->
+          <svg class="sparkle-star" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <path d="M18 0 L21.5 14.5 L36 18 L21.5 21.5 L18 36 L14.5 21.5 L0 18 L14.5 14.5 Z" fill="#c8cf4b" />
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Catalogue complet -->
+<section id="catalogue" class="container py-4">
+  <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+    <div>
+      <h2 class="h3 fm-section-title mb-1">Notre Catalogue Frais</h2>
+      <p class="text-muted small mb-0">
+        Filtrez par mot-clé, catégorie, promotion ou intervalle de prix.
+      </p>
+    </div>
+    <span class="badge rounded-pill px-3 py-2 count-pill">
+      {{ filteredProducts().length }} produit(s)
+    </span>
+  </div>
+
+  <!-- Barre de recherche, filtres et tri -->
+  <div class="fm-card p-3 p-md-4 mb-4">
+    <div class="row g-3 align-items-end">
+      <div class="col-12 col-md-4">
+        <label for="catalogSearch" class="form-label small fw-semibold">Rechercher un produit</label>
+        <div class="input-group">
+          <span class="input-group-text"><i class="bi bi-search"></i></span>
+          <input
+            id="catalogSearch"
+            type="search"
+            class="form-control"
+            placeholder="Nom, origine, description..."
+            [ngModel]="filter().search"
+            (ngModelChange)="setSearch($event)">
+        </div>
+      </div>
+
+      <div class="col-6 col-md-2">
+        <label for="minPrice" class="form-label small fw-semibold">Prix min (€)</label>
+        <input
+          id="minPrice"
+          type="number"
+          min="0"
+          step="0.5"
+          class="form-control"
+          placeholder="0"
+          [ngModel]="filter().minPrice ?? ''"
+          (ngModelChange)="setMinPrice($event)">
+      </div>
+
+      <div class="col-6 col-md-2">
+        <label for="maxPrice" class="form-label small fw-semibold">Prix max (€)</label>
+        <input
+          id="maxPrice"
+          type="number"
+          min="0"
+          step="0.5"
+          class="form-control"
+          placeholder="Max"
+          [ngModel]="filter().maxPrice ?? ''"
+          (ngModelChange)="setMaxPrice($event)">
+      </div>
+
+      <div class="col-12 col-md-4">
+        <label for="sortOrder" class="form-label small fw-semibold">Trier par prix</label>
+        <select
+          id="sortOrder"
+          class="form-select"
+          [ngModel]="filter().sort"
+          (ngModelChange)="setSort($event)">
+          <option value="none">Ordre par défaut</option>
+          <option value="price-asc">Prix croissant</option>
+          <option value="price-desc">Prix décroissant</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Filtres par catégorie + Promotions -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-3 border-top border-secondary-subtle">
+      <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
+        <button
+          type="button"
+          class="btn btn-sm filter-pill"
+          [class.active]="filter().categoryId === ''"
+          (click)="setCategory('')">
+          Toutes les catégories
+        </button>
+        @for (category of categories(); track category.id) {
+        <button
+          type="button"
+          class="btn btn-sm filter-pill"
+          [class.active]="filter().categoryId === category.id"
+          (click)="setCategory(category.id)">
+          {{ category.name }}
+        </button>
+        }
+        <button
+          type="button"
+          class="btn btn-sm promo-pill"
+          [class.active]="filter().promoOnly"
+          (click)="togglePromoOnly()">
+          <i class="bi bi-percent me-1"></i>Promotions
+        </button>
+      </div>
+
+      @if (hasActiveFilter()) {
+      <button type="button" class="btn btn-link btn-sm text-warning text-decoration-none" (click)="resetFilters()">
+        <i class="bi bi-arrow-counterclockwise me-1"></i>Réinitialiser
+      </button>
+      }
+    </div>
+  </div>
+
+  <!-- États de chargement / erreur / catalogue -->
+  @if (isLoading()) {
+  <div class="text-center py-5">
+    <div class="spinner-border text-warning" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+    <p class="text-muted mt-2 mb-0">Chargement du catalogue...</p>
+  </div>
+  } @else if (loadError()) {
+  <div class="alert alert-danger d-flex justify-content-between align-items-center gap-3" role="alert">
+    <span><i class="bi bi-exclamation-triangle me-2"></i>{{ loadError() }}</span>
+    <button type="button" class="btn btn-outline-danger btn-sm" (click)="loadProducts()">Réessayer</button>
+  </div>
+  } @else {
+  <div class="row g-4">
+    @for (product of pagedProducts(); track product.id) {
+    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+      <app-product-card
+        [product]="product"
+        [cartQuantity]="cart.quantityOf(product.id)"
+        (addToCart)="handleAddToCart($event)">
+      </app-product-card>
+    </div>
+    } @empty {
+    <div class="col-12">
+      <div class="fm-card text-center p-5">
+        <i class="bi bi-search fs-1 text-warning d-block mb-2"></i>
+        <h3 class="h5 fw-bold mb-2">Aucun produit ne correspond à votre recherche</h3>
+        <p class="text-muted mb-3">
+          Essayez un autre mot-clé ou élargissez votre intervalle de prix.
+        </p>
+        @if (hasActiveFilter()) {
+        <button type="button" class="btn btn-fm-gold btn-sm px-4" (click)="resetFilters()">
+          Afficher tous les produits
+        </button>
+        }
+      </div>
+    </div>
+    }
+  </div>
+
+  <app-pagination
+    [currentPage]="currentPage()"
+    [totalPages]="totalPages()"
+    [totalItems]="filteredProducts().length"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
+  }
+</section>

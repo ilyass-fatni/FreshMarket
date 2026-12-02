@@ -1,0 +1,81 @@
+.fm-navbar {
+  background-color: rgba(6, 44, 37, 0.94);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid rgba(247, 240, 212, 0.14);
+}
+
+.brand-wordmark {
+  font-family: var(--fm-font-sans);
+  font-weight: 500;
+  font-size: 1.05rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fm-cream);
+}
+
+.navbar .nav-link {
+  color: rgba(247, 240, 212, 0.85);
+  font-weight: 500;
+  font-size: 0.95rem;
+  transition: color 0.15s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--fm-lime-gold);
+}
+
+.fm-cart-badge {
+  background-color: var(--fm-citrus);
+  color: var(--fm-ink);
+  font-weight: 700;
+}
+
+.nav-search-pill {
+  display: flex;
+  align-items: center;
+  border: 1px solid rgba(247, 240, 212, 0.5);
+  border-radius: 999px;
+  padding: 0.2rem 0.45rem 0.2rem 0.9rem;
+  background-color: rgba(4, 32, 27, 0.65);
+  transition: border-color 0.2s ease;
+}
+
+.nav-search-pill:focus-within {
+  border-color: var(--fm-citrus);
+}
+
+.nav-search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--fm-cream);
+  font-size: 0.85rem;
+  width: 170px;
+}
+
+.nav-search-input::placeholder {
+  color: rgba(247, 240, 212, 0.55);
+}
+
+.nav-search-btn {
+  background: transparent;
+  border: none;
+  color: var(--fm-citrus);
+  padding: 0.15rem 0.35rem;
+  cursor: pointer;
+}
+
+.user-pill {
+  color: var(--fm-cream);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+  background-color: rgba(247, 240, 212, 0.08);
+  border: 1px solid rgba(247, 240, 212, 0.18);
+}
+
+.role-tag {
+  background-color: var(--fm-lime-gold);
+  color: var(--fm-ink);
+  font-size: 0.65rem;
+}

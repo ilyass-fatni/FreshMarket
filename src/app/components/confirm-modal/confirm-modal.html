@@ -1,0 +1,29 @@
+@if (open) {
+<div class="confirm-backdrop" role="dialog" aria-modal="true" (click)="onCancel()">
+  <div class="confirm-dialog" (click)="$event.stopPropagation()">
+    <div class="confirm-header">
+      <h5 class="mb-0 fw-bold">{{ title }}</h5>
+      <button type="button" class="btn-close" aria-label="Fermer" (click)="onCancel()"></button>
+    </div>
+    <div class="confirm-body">
+      @if (message) {
+      <p class="mb-0">{{ message }}</p>
+      }
+      <ng-content></ng-content>
+    </div>
+    <div class="confirm-footer">
+      <button type="button" class="btn btn-fm-outline btn-sm px-3" (click)="onCancel()">
+        {{ cancelLabel }}
+      </button>
+      <button
+        type="button"
+        class="btn btn-sm rounded-pill px-3"
+        [class.btn-danger]="danger"
+        [class.btn-fm-gold]="!danger"
+        (click)="onConfirm()">
+        {{ confirmLabel }}
+      </button>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,123 @@
+<div class="container py-4">
+  <a routerLink="/" class="btn btn-fm-pill btn-sm mb-4">
+    <i class="bi bi-arrow-left me-1"></i>Retour au catalogue
+  </a>
+
+  @if (isLoading()) {
+  <div class="text-center py-5">
+    <div class="spinner-border" style="color: var(--fm-citrus);" role="status"></div>
+    <p class="text-muted mt-2 mb-0">Chargement du produit...</p>
+  </div>
+  } @else if (notFound() || !product()) {
+  <div class="fm-card text-center p-5">
+    <i class="bi bi-exclamation-circle fs-1 text-danger d-block mb-2"></i>
+    <h2 class="h4 fw-bold fm-section-title mb-2">Produit introuvable</h2>
+    <p class="text-muted mb-3">Ce produit n'existe pas ou a été supprimé.</p>
+    <a routerLink="/" class="btn btn-fm-gold px-4">Revenir au catalogue</a>
+  </div>
+  } @else if (product(); as item) {
+  <div class="fm-card overflow-hidden">
+    <div class="row g-0">
+      <div class="col-md-5 detail-stage position-relative">
+        @if (!imageFailed && item.image) {
+        <div class="detail-image-ring">
+          <img
+            [src]="item.image"
+            [alt]="item.name"
+            class="detail-image"
+            (error)="imageFailed = true">
+        </div>
+        } @else {
+        <div class="py-5 text-center" style="color: var(--fm-ink);">
+          <i class="bi bi-image display-3"></i>
+        </div>
+        }
+
+        @if (hasPromo(item)) {
+        <span class="detail-promo-badge">
+          -{{ discountPercentOf(item) }}%
+        </span>
+        }
+      </div>
+
+      <div class="col-md-7 p-4 p-lg-5 d-flex flex-column justify-content-between">
+        <div>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-3">
+            @if (categoryName(item.categoryId)) {
+            <span class="badge fm-badge-lime px-3 py-2">
+              {{ categoryName(item.categoryId) }}
+            </span>
+            }
+            <span class="badge fm-badge-dark px-3 py-2">
+              <i class="bi bi-geo-alt me-1"></i>{{ item.origin }}
+            </span>
+            <span class="badge px-3 py-2" [ngClass]="item.stock > 0 ? 'fm-badge-lime' : 'fm-badge-out'">
+              {{ stockLabel(item) }}
+            </span>
+          </div>
+
+          <h1 class="h2 fw-bold detail-title mb-3">{{ item.name }}</h1>
+          <p class="text-muted fs-6 mb-4">{{ item.description }}</p>
+
+          <div class="mb-4 d-flex flex-wrap align-items-baseline gap-2">
+            <span class="display-6 fw-bold fm-price-lime">{{ discountedPrice(item) | number:'1.2-2' }} €</span>
+            @if (hasPromo(item)) {
+            <del class="text-muted fs-5">{{ item.price | number:'1.2-2' }} €</del>
+            <span class="badge fm-badge-promo px-2 py-1">
+              Promotion -{{ discountPercentOf(item) }}%
+            </span>
+            }
+            <span class="text-muted fs-5">/ {{ item.unit }}</span>
+          </div>
+        </div>
+
+        <div class="pt-3 border-top">
+          @if (auth.isAdmin()) {
+          <a [routerLink]="['/admin/products', item.id, 'edit']" class="btn btn-fm-pill px-4">
+            <i class="bi bi-pencil-square me-1"></i>Modifier ce produit
+          </a>
+          } @else if (auth.isClient()) {
+          <div class="d-flex flex-wrap align-items-center gap-3">
+            <div class="input-group quantity-picker">
+              <label for="detailQty" class="input-group-text">Qté</label>
+              <input
+                id="detailQty"
+                type="number"
+                class="form-control text-center"
+                min="1"
+                [max]="item.stock || 1"
+                [disabled]="item.stock === 0"
+                [ngModel]="quantity()"
+                (ngModelChange)="setQuantity($event, item.stock)">
+            </div>
+
+            <button
+              type="button"
+              class="btn btn-fm-gold px-4"
+              [disabled]="item.stock === 0 || cart.quantityOf(item.id) >= item.stock"
+              (click)="addToCart(item)">
+              <i class="bi bi-cart-plus me-2"></i>Ajouter au panier
+            </button>
+
+            @if (cart.quantityOf(item.id) > 0) {
+            <span class="fm-price-lime small fw-semibold">
+              Déjà {{ cart.quantityOf(item.id) }} dans votre panier
+            </span>
+            }
+          </div>
+          } @else {
+          <button
+            type="button"
+            class="btn btn-fm-gold px-4"
+            [disabled]="item.stock === 0"
+            (click)="addToCart(item)">
+            <i class="bi bi-cart-plus me-2"></i>
+            {{ item.stock > 0 ? 'Se connecter pour ajouter au panier' : 'Rupture de stock' }}
+          </button>
+          }
+        </div>
+      </div>
+    </div>
+  </div>
+  }
+</div>
