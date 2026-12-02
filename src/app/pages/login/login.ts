@@ -28,6 +28,7 @@ export class LoginComponent implements OnInit {
 
   readonly mode = signal<AuthMode>('login');
   readonly errorMessage = signal('');
+  readonly successMessage = signal('');
   readonly submitting = signal(false);
   readonly showPassword = signal(false);
 
@@ -45,11 +46,23 @@ export class LoginComponent implements OnInit {
   ngOnInit(): void {
     this.route.data.subscribe((data) => {
       const targetMode: AuthMode = data['mode'] === 'register' ? 'register' : 'login';
-      this.setMode(targetMode);
+      this.setMode(targetMode, false);
+    });
+
+    this.route.queryParamMap?.subscribe((params) => {
+      if (params.get('registered') === '1') {
+        this.setMode('login', false);
+        this.successMessage.set(
+          'Inscription réussie ! Saisissez votre email et votre mot de passe pour vous connecter.',
+        );
+      }
     });
   }
 
-  setMode(next: AuthMode): void {
+  setMode(next: AuthMode, clearSuccess = true): void {
+    if (clearSuccess) {
+      this.successMessage.set('');
+    }
     if (this.mode() === next) return;
     this.mode.set(next);
     this.errorMessage.set('');
@@ -78,6 +91,7 @@ export class LoginComponent implements OnInit {
 
     this.submitting.set(true);
     this.errorMessage.set('');
+    this.successMessage.set('');
     const { email, password } = this.form.getRawValue();
 
     this.auth.login(email, password).subscribe({
@@ -108,10 +122,23 @@ export class LoginComponent implements OnInit {
     const { username, email, password } = this.registerForm.getRawValue();
 
     this.auth.register({ username, email, password }).subscribe({
-      next: (user) => {
+      next: () => {
         this.submitting.set(false);
-        this.toast.show(`Compte créé ! Bienvenue, ${user.username || user.firstName} !`);
-        this.navigateAfterAuth(user);
+        this.registerForm.reset({ username: '', email: '', password: '' });
+        this.form.reset({ email: '', password: '' });
+        this.setMode('login', false);
+        this.successMessage.set(
+          'Inscription réussie ! Saisissez votre email et votre mot de passe pour vous connecter.',
+        );
+        this.toast.show('Inscription réussie ! Connectez-vous pour accéder à votre compte.');
+
+        const redirect = this.route.snapshot.queryParamMap.get('redirect');
+        this.router.navigate(['/login'], {
+          queryParams: {
+            registered: '1',
+            ...(redirect ? { redirect } : {}),
+          },
+        });
       },
       error: (err) => {
         this.submitting.set(false);

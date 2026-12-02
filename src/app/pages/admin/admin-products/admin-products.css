@@ -4,11 +4,11 @@
   object-fit: cover;
   border-radius: 50%;
   border: 2px solid #ffffff;
-  background-color: var(--fm-cream);
+  background-color: var(--fm-mini-box-bg);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.22);
   flex-shrink: 0;
 }
 
 .quick-input {
-  width: 95px;
+  width: 102px;
 }

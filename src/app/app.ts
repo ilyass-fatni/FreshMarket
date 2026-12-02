@@ -1,7 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { NavbarComponent } from './components/navbar/navbar';
 import { ToastContainerComponent } from './components/toast-container/toast-container';
+import { ThemeService } from './services/theme';
 
 @Component({
   selector: 'app-root',
@@ -10,4 +11,6 @@ import { ToastContainerComponent } from './components/toast-container/toast-cont
   templateUrl: './app.html',
   styleUrl: './app.css',
 })
-export class App {}
+export class App {
+  readonly theme = inject(ThemeService);
+}

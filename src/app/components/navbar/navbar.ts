@@ -3,6 +3,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { AuthService } from '../../services/auth';
 import { CartService } from '../../services/cart';
+import { ThemeService } from '../../services/theme';
 import { ToastService } from '../../services/toast';
 
 @Component({
@@ -15,6 +16,7 @@ import { ToastService } from '../../services/toast';
 export class NavbarComponent {
   readonly auth = inject(AuthService);
   readonly cart = inject(CartService);
+  readonly theme = inject(ThemeService);
   private readonly router = inject(Router);
   private readonly toast = inject(ToastService);
 

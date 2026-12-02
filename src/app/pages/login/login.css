@@ -5,19 +5,20 @@
   padding: 0.3rem;
   background-color: var(--fm-forest-deep);
   border: 1px solid var(--fm-border);
-  border-radius: 999px;
+  border-radius: calc(var(--fm-btn-radius) + 4px);
 }
 
 .auth-mode-tab {
+  font-family: var(--fm-font-display);
   border: none;
   background: transparent;
   color: var(--fm-text-muted);
   font-weight: 600;
   font-size: 0.9rem;
-  padding: 0.45rem 0.75rem;
-  border-radius: 999px;
+  padding: 0.48rem 0.75rem;
+  border-radius: var(--fm-btn-radius);
   cursor: pointer;
-  transition: background-color 0.18s ease, color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, transform 0.16s ease;
 }
 
 .auth-mode-tab:hover {
@@ -25,6 +26,8 @@
 }
 
 .auth-mode-tab.active {
-  background-color: var(--fm-citrus);
-  color: var(--fm-ink);
+  background-color: var(--fm-cta-bg);
+  background-image: var(--fm-btn-sheen);
+  color: var(--fm-cta-text);
+  box-shadow: var(--fm-btn-shadow-cta);
 }

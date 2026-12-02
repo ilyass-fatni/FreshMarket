@@ -4,8 +4,8 @@
   object-fit: cover;
   border-radius: 50%;
   border: 3px solid #ffffff;
-  background-color: var(--fm-cream);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  background-color: var(--fm-mini-box-bg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
   flex-shrink: 0;
 }
 
@@ -19,7 +19,7 @@
 }
 
 .qty-controls {
-  width: 118px;
+  width: 130px;
 }
 
 .payment-summary-box {
@@ -32,22 +32,26 @@
 }
 
 .payment-option {
+  font-family: var(--fm-font-display);
   background-color: var(--fm-forest-deep);
   color: var(--fm-cream-text);
   border: 1px solid var(--fm-border);
-  border-radius: 0.65rem;
-  padding: 0.5rem 0.75rem;
-  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+  border-radius: var(--fm-btn-radius);
+  padding: 0.55rem 0.85rem;
+  box-shadow: var(--fm-btn-shadow-soft);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .payment-option:hover {
   border-color: var(--fm-lime-gold);
   color: var(--fm-cream);
+  transform: translateY(-2px);
+  box-shadow: var(--fm-btn-shadow-soft-hover);
 }
 
 .payment-option.active {
-  border-color: var(--fm-citrus);
-  background-color: rgba(244, 180, 26, 0.14);
+  border-color: var(--fm-cta-bg);
+  background-color: var(--fm-option-active-bg);
   color: var(--fm-lime-gold);
   font-weight: 600;
 }

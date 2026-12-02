@@ -72,7 +72,7 @@ export class AuthService {
       );
   }
 
-  /** Inscrit un nouveau compte client (email et nom d'utilisateur uniques) et ouvre la session. */
+  /** Inscrit un nouveau compte client (email et nom d'utilisateur uniques) sans ouvrir la session. */
   register(payload: RegisterPayload): Observable<SessionUser> {
     const username = payload.username.trim();
     const email = payload.email.trim().toLowerCase();
@@ -95,7 +95,6 @@ export class AuthService {
         });
       }),
       map((created) => this.toSessionUser(created)),
-      tap((user) => this.startSession(user)),
     );
   }
 

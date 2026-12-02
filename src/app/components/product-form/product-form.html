@@ -134,7 +134,7 @@
 
     @if (form.controls.image.valid && form.controls.image.value) {
     <div class="col-12">
-      <div class="d-flex align-items-center gap-3 p-2 rounded border" style="background-color: var(--fm-forest-deep);">
+      <div class="d-flex align-items-center gap-3 p-2 rounded border fm-inset-panel">
         <img [src]="form.controls.image.value" alt="Aperçu produit" class="preview-thumb">
         <span class="small text-muted">Aperçu de l'image</span>
       </div>
@@ -142,7 +142,7 @@
     }
 
     <div class="col-12">
-      <div class="p-3 rounded border d-flex flex-wrap align-items-center justify-content-between gap-3" style="background-color: var(--fm-forest-deep);">
+      <div class="p-3 rounded border fm-inset-panel d-flex flex-wrap align-items-center justify-content-between gap-3">
         <div class="form-check form-switch mb-0">
           <input
             id="prodAntiGaspi"

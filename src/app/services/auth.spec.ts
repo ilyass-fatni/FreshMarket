@@ -27,7 +27,7 @@ describe('AuthService', () => {
     localStorage.removeItem(SESSION_STORAGE_KEY);
   });
 
-  it('registers a new client user and starts their session', () => {
+  it('registers a new client user without opening a session yet', () => {
     let resultRole = '';
     let resultUsername = '';
 
@@ -56,8 +56,9 @@ describe('AuthService', () => {
 
     expect(resultRole).toBe('client');
     expect(resultUsername).toBe('yassine_fm');
-    expect(service.isClient()).toBe(true);
-    expect(service.currentUser()?.email).toBe('yassine@mail.fr');
+    expect(service.isAuthenticated()).toBe(false);
+    expect(service.currentUser()).toBeNull();
+    expect(localStorage.getItem(SESSION_STORAGE_KEY)).toBeNull();
   });
 
   it('rejects registration when email is already taken', () => {

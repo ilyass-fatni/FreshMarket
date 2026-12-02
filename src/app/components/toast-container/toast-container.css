@@ -8,11 +8,15 @@
 }
 
 .fm-toast {
-  background-color: var(--fm-forest-deep);
+  background-color: var(--fm-toast-bg);
   color: var(--fm-cream-text);
   border: 1px solid var(--fm-border-strong);
   border-left-width: 4px;
   border-radius: 0.85rem;
+}
+
+:host-context(:not([data-theme='light'])) .fm-toast .btn-close {
+  filter: invert(1) grayscale(100%) brightness(200%);
 }
 
 .fm-toast-success {

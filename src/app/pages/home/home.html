@@ -1,17 +1,17 @@
-<!-- Hero éditorial inspiré de la maquette -->
-<section class="hero-showcase py-5">
+<!-- Hero éditorial -->
+<section class="hero-showcase py-4">
   <div class="container">
-    <div class="row align-items-center g-5">
-      <!-- Colonne gauche : titre Serif, accroche, bouton pilule + 4 mini-cartes circulaires -->
+    <div class="row align-items-center g-4">
+      <!-- Colonne gauche : titre, accroche, boutons + 4 mini-cartes circulaires -->
       <div class="col-lg-6">
-        <h1 class="hero-title mb-3">
+        <h1 class="hero-title mb-2">
           Des Saveurs Qui Vous<br>Aiment en Retour !
         </h1>
-        <p class="hero-subtitle mb-4">
+        <p class="hero-subtitle mb-3">
           Fruits gorgés de soleil, légumes croquants et épices rares récoltés à maturité pour sublimer chaque assiette.
         </p>
 
-        <div class="d-flex flex-wrap align-items-center gap-3 mb-5">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
           <button type="button" class="btn btn-fm-pill" (click)="scrollToCatalog()">
             Commander maintenant
           </button>
@@ -48,7 +48,7 @@
         <div class="hero-art-stage">
           <!-- Étoile rayonnante gauche -->
           <svg class="sparkle-burst" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-            <g stroke="#f7f0d4" stroke-width="1.6" stroke-linecap="round">
+            <g stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
               <line x1="32" y1="4" x2="32" y2="60" />
               <line x1="4" y1="32" x2="60" y2="32" />
               <line x1="12" y1="12" x2="52" y2="52" />
@@ -58,7 +58,7 @@
               <line x1="6" y1="21" x2="58" y2="43" />
               <line x1="58" y1="21" x2="6" y2="43" />
             </g>
-            <circle cx="32" cy="32" r="4.5" fill="#062c25" />
+            <circle cx="32" cy="32" r="4.5" style="fill: var(--fm-forest);" />
           </svg>
 
           <!-- Anneau solaire pointillé doré -->
@@ -136,7 +136,7 @@
 
           <!-- Étoile 4 branches bas droite -->
           <svg class="sparkle-star" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <path d="M18 0 L21.5 14.5 L36 18 L21.5 21.5 L18 36 L14.5 21.5 L0 18 L14.5 14.5 Z" fill="#c8cf4b" />
+            <path d="M18 0 L21.5 14.5 L36 18 L21.5 21.5 L18 36 L14.5 21.5 L0 18 L14.5 14.5 Z" style="fill: var(--fm-lime-gold);" />
           </svg>
         </div>
       </div>
@@ -216,7 +216,7 @@
     </div>
 
     <!-- Filtres par catégorie + Promotions -->
-    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-3 border-top border-secondary-subtle">
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-3 border-top">
       <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filtrer par catégorie">
         <button
           type="button"
@@ -251,7 +251,7 @@
       </div>
 
       @if (hasActiveFilter()) {
-      <button type="button" class="btn btn-link btn-sm text-warning text-decoration-none" (click)="resetFilters()">
+      <button type="button" class="btn btn-link btn-sm fm-accent-link text-decoration-none" (click)="resetFilters()">
         <i class="bi bi-arrow-counterclockwise me-1"></i>Réinitialiser
       </button>
       }
@@ -261,7 +261,7 @@
   <!-- États de chargement / erreur / catalogue -->
   @if (isLoading()) {
   <div class="text-center py-5">
-    <div class="spinner-border text-warning" role="status">
+    <div class="spinner-border fm-spinner" role="status">
       <span class="visually-hidden">Chargement...</span>
     </div>
     <p class="text-muted mt-2 mb-0">Chargement du catalogue...</p>
@@ -284,7 +284,7 @@
     } @empty {
     <div class="col-12">
       <div class="fm-card text-center p-5">
-        <i class="bi bi-search fs-1 text-warning d-block mb-2"></i>
+        <i class="bi bi-search fs-1 fm-price-citrus d-block mb-2"></i>
         <h3 class="h5 fw-bold mb-2">Aucun produit ne correspond à votre recherche</h3>
         <p class="text-muted mb-3">
           Essayez un autre mot-clé ou élargissez votre intervalle de prix.

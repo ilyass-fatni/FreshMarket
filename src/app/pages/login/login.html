@@ -39,6 +39,12 @@
           </button>
         </div>
 
+        @if (successMessage()) {
+        <div class="alert fm-alert-success py-2 small" role="status">
+          <i class="bi bi-check-circle-fill me-1"></i>{{ successMessage() }}
+        </div>
+        }
+
         @if (errorMessage()) {
         <div class="alert fm-alert-danger py-2 small" role="alert">
           <i class="bi bi-exclamation-triangle me-1"></i>{{ errorMessage() }}

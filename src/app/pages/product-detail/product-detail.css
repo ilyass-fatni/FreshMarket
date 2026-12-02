@@ -1,23 +1,23 @@
 .detail-stage {
-  min-height: 320px;
+  min-height: 318px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 2.25rem 1.5rem;
-  background: radial-gradient(circle at 50% 45%, #fbf7e6 0%, #efe2af 100%);
-  border-right: 1px solid rgba(244, 180, 26, 0.2);
+  background: var(--fm-detail-stage-bg);
+  border-right: 1px solid var(--fm-border);
 }
 
 .detail-image-ring {
-  width: 280px;
-  height: 280px;
+  width: 268px;
+  height: 268px;
   max-width: 100%;
   aspect-ratio: 1 / 1;
   border-radius: 50%;
-  border: 8px solid #ffffff;
+  border: 7px solid #ffffff;
   background-color: #ffffff;
   overflow: hidden;
-  box-shadow: 0 22px 44px rgba(6, 44, 37, 0.24);
+  box-shadow: 0 22px 44px rgba(6, 44, 37, 0.2);
 }
 
 .detail-image {
@@ -31,8 +31,8 @@
   position: absolute;
   top: 1.25rem;
   left: 1.25rem;
-  background-color: var(--fm-citrus);
-  color: var(--fm-ink);
+  background-color: var(--fm-warm-badge-bg);
+  color: var(--fm-warm-badge-text);
   font-weight: 800;
   font-size: 0.85rem;
   padding: 0.4rem 0.85rem;
@@ -52,7 +52,7 @@
 @media (max-width: 767.98px) {
   .detail-stage {
     border-right: none;
-    border-bottom: 1px solid rgba(244, 180, 26, 0.2);
+    border-bottom: 1px solid var(--fm-border);
   }
 
   .detail-image-ring {

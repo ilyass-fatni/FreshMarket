@@ -40,7 +40,7 @@
     <div class="col-6 col-md-3">
       <div class="fm-card p-3">
         <div class="small text-muted">Catégories actives</div>
-        <div class="fs-3 fw-bold" style="color: var(--fm-cream);">{{ categories().length }}</div>
+        <div class="fs-3 fw-bold fm-stat-value">{{ categories().length }}</div>
       </div>
     </div>
     <div class="col-6 col-md-3">
@@ -62,13 +62,13 @@
           class="form-control form-control-sm"
           placeholder="Filtrer par nom ou origine..."
           [ngModel]="search()"
-          (ngModelChange)="search.set($event)">
+          (ngModelChange)="setSearch($event)">
       </div>
       <div class="col-md-4">
         <select
           class="form-select form-select-sm"
           [ngModel]="categoryFilter()"
-          (ngModelChange)="categoryFilter.set($event)">
+          (ngModelChange)="setCategoryFilter($event)">
           <option value="">Toutes les catégories</option>
           @for (cat of categories(); track cat.id) {
           <option [value]="cat.id">{{ cat.name }}</option>
@@ -87,7 +87,7 @@
     <div class="spinner-border" style="color: var(--fm-citrus);" role="status"></div>
   </div>
   } @else {
-  <div class="fm-card overflow-hidden">
+  <div id="admin-products-table" class="fm-card overflow-hidden">
     <div class="table-responsive">
       <table class="table table-hover align-middle mb-0">
         <thead class="table-light">
@@ -101,7 +101,7 @@
           </tr>
         </thead>
         <tbody>
-          @for (product of filteredProducts(); track product.id) {
+          @for (product of pagedProducts(); track product.id) {
           <tr>
             <td>
               <div class="d-flex align-items-center gap-3">
@@ -216,6 +216,13 @@
       </table>
     </div>
   </div>
+
+  <app-pagination
+    [currentPage]="safePage()"
+    [totalPages]="totalPages()"
+    [totalItems]="filteredProducts().length"
+    (pageChange)="onPageChange($event)">
+  </app-pagination>
   }
 </div>
 

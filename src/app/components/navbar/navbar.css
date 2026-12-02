@@ -1,48 +1,61 @@
 .fm-navbar {
-  background-color: rgba(6, 44, 37, 0.94);
+  background-color: var(--fm-navbar-bg);
   backdrop-filter: blur(8px);
-  border-bottom: 1px solid rgba(247, 240, 212, 0.14);
+  border-bottom: 1px solid var(--fm-navbar-border);
+  transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
 .brand-wordmark {
-  font-family: var(--fm-font-sans);
-  font-weight: 500;
-  font-size: 1.05rem;
-  letter-spacing: 0.18em;
+  font-family: var(--fm-font-display);
+  font-weight: 700;
+  font-size: 1.12rem;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--fm-cream);
 }
 
 .navbar .nav-link {
-  color: rgba(247, 240, 212, 0.85);
-  font-weight: 500;
-  font-size: 0.95rem;
-  transition: color 0.15s ease;
+  font-family: var(--fm-font-display);
+  color: var(--fm-navbar-link);
+  font-weight: 600;
+  font-size: 0.94rem;
+  border-radius: var(--fm-btn-radius);
+  padding: 0.42rem 0.85rem;
+  transition: color 0.16s ease, background-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease;
 }
 
-.navbar .nav-link:hover,
+.navbar .nav-link:hover {
+  color: var(--fm-lime-gold);
+  background-color: var(--fm-nav-pill-hover-bg);
+  transform: translateY(-1px);
+}
+
 .navbar .nav-link.active {
   color: var(--fm-lime-gold);
+  background-color: var(--fm-nav-pill-active-bg);
+  box-shadow: var(--fm-btn-shadow-soft);
 }
 
 .fm-cart-badge {
-  background-color: var(--fm-citrus);
-  color: var(--fm-ink);
+  background-color: var(--fm-cta-bg);
+  color: var(--fm-cta-text);
   font-weight: 700;
 }
 
 .nav-search-pill {
   display: flex;
   align-items: center;
-  border: 1px solid rgba(247, 240, 212, 0.5);
-  border-radius: 999px;
-  padding: 0.2rem 0.45rem 0.2rem 0.9rem;
-  background-color: rgba(4, 32, 27, 0.65);
-  transition: border-color 0.2s ease;
+  border: 1px solid var(--fm-navbar-search-border);
+  border-radius: var(--fm-btn-radius);
+  padding: 0.22rem 0.45rem 0.22rem 0.85rem;
+  background-color: var(--fm-navbar-search-bg);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .nav-search-pill:focus-within {
-  border-color: var(--fm-citrus);
+  border-color: var(--fm-cta-bg);
+  box-shadow: 0 0 0 0.18rem var(--fm-focus-ring);
 }
 
 .nav-search-input {
@@ -51,31 +64,63 @@
   outline: none;
   color: var(--fm-cream);
   font-size: 0.85rem;
-  width: 170px;
+  width: 180px;
 }
 
 .nav-search-input::placeholder {
-  color: rgba(247, 240, 212, 0.55);
+  color: var(--fm-navbar-search-placeholder);
 }
 
 .nav-search-btn {
   background: transparent;
   border: none;
-  color: var(--fm-citrus);
+  color: var(--fm-lime-gold);
   padding: 0.15rem 0.35rem;
   cursor: pointer;
 }
 
+.btn-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--fm-font-display);
+  border-radius: var(--fm-btn-radius);
+  border: 1px solid var(--fm-outline-border);
+  background-color: var(--fm-navbar-user-bg);
+  color: var(--fm-cream);
+  padding: 0.34rem 0.75rem;
+  font-weight: 600;
+  box-shadow: var(--fm-btn-shadow-soft);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+.btn-theme-toggle:hover,
+.btn-theme-toggle:focus-visible {
+  background-color: var(--fm-outline-hover-bg);
+  border-color: var(--fm-lime-gold);
+  color: var(--fm-lime-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--fm-btn-shadow-soft-hover);
+}
+
+.btn-theme-toggle:active {
+  transform: translateY(0);
+  box-shadow: var(--fm-btn-shadow-active);
+}
+
+.fm-user-icon {
+  color: var(--fm-citrus);
+}
+
 .user-pill {
   color: var(--fm-cream);
-  padding: 0.25rem 0.6rem;
-  border-radius: 999px;
-  background-color: rgba(247, 240, 212, 0.08);
-  border: 1px solid rgba(247, 240, 212, 0.18);
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--fm-btn-radius);
+  background-color: var(--fm-navbar-user-bg);
+  border: 1px solid var(--fm-border);
 }
 
 .role-tag {
-  background-color: var(--fm-lime-gold);
-  color: var(--fm-ink);
+  background-color: var(--fm-lime-bg);
+  color: var(--fm-lime-text);
   font-size: 0.65rem;
 }

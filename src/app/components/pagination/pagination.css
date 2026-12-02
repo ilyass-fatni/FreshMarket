@@ -1,24 +1,39 @@
-.page-item.active .page-link {
-  background-color: var(--fm-citrus);
-  border-color: var(--fm-citrus);
-  color: var(--fm-ink);
-  font-weight: 700;
+.pagination {
+  gap: 0.35rem;
 }
 
 .page-link {
+  font-family: var(--fm-font-display);
+  font-weight: 600;
   background-color: var(--fm-forest-surface);
   border-color: var(--fm-border);
   color: var(--fm-cream);
+  border-radius: var(--fm-btn-radius) !important;
+  box-shadow: var(--fm-btn-shadow-soft);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease;
 }
 
 .page-link:hover {
   background-color: var(--fm-forest-elevated);
-  border-color: var(--fm-citrus);
+  border-color: var(--fm-cta-bg);
   color: var(--fm-lime-gold);
+  transform: translateY(-2px);
+  box-shadow: var(--fm-btn-shadow-soft-hover);
+}
+
+.page-item.active .page-link {
+  background-color: var(--fm-cta-bg);
+  background-image: var(--fm-btn-sheen);
+  border-color: var(--fm-cta-bg);
+  color: var(--fm-cta-text);
+  font-weight: 700;
+  box-shadow: var(--fm-btn-shadow-cta);
 }
 
 .page-item.disabled .page-link {
   background-color: var(--fm-forest-deep);
   border-color: var(--fm-border);
-  color: rgba(243, 238, 217, 0.35);
+  color: var(--fm-disabled-text);
+  box-shadow: none;
+  transform: none;
 }

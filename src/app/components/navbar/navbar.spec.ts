@@ -5,6 +5,7 @@ import { vi } from 'vitest';
 import { SessionUser } from '../../models/user';
 import { AuthService } from '../../services/auth';
 import { CartService } from '../../services/cart';
+import { ThemeService } from '../../services/theme';
 import { ToastService } from '../../services/toast';
 import { NavbarComponent } from './navbar';
 
@@ -14,8 +15,13 @@ describe('NavbarComponent', () => {
   let isAdmin: ReturnType<typeof signal<boolean>>;
   let isClient: ReturnType<typeof signal<boolean>>;
   let logoutSpy: ReturnType<typeof vi.fn>;
+  let themeService: ThemeService;
 
   beforeEach(async () => {
+    localStorage.removeItem('freshmarket_theme');
+    delete document.documentElement.dataset['theme'];
+    delete document.documentElement.dataset['bsTheme'];
+
     currentUser = signal<SessionUser | null>(null);
     isAdmin = signal(false);
     isClient = signal(false);
@@ -45,8 +51,15 @@ describe('NavbarComponent', () => {
       ],
     }).compileComponents();
 
+    themeService = TestBed.inject(ThemeService);
     fixture = TestBed.createComponent(NavbarComponent);
     fixture.detectChanges();
+  });
+
+  afterEach(() => {
+    localStorage.removeItem('freshmarket_theme');
+    delete document.documentElement.dataset['theme'];
+    delete document.documentElement.dataset['bsTheme'];
   });
 
   it('shows Inscription and Connexion buttons for guests', () => {
@@ -78,5 +91,28 @@ describe('NavbarComponent', () => {
     );
     logoutBtn?.click();
     expect(logoutSpy).toHaveBeenCalledTimes(1);
+  });
+
+  it('toggles between dark and Blanc & Menthe light mode from navbar button', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const toggleBtn = el.querySelector<HTMLButtonElement>('[data-testid="theme-toggle"]');
+    expect(toggleBtn).not.toBeNull();
+    expect(themeService.theme()).toBe('dark');
+
+    toggleBtn?.click();
+    fixture.detectChanges();
+    TestBed.flushEffects();
+
+    expect(themeService.theme()).toBe('light');
+    expect(document.documentElement.dataset['theme']).toBe('light');
+    expect(el.querySelector('nav')?.classList.contains('navbar-light')).toBe(true);
+
+    toggleBtn?.click();
+    fixture.detectChanges();
+    TestBed.flushEffects();
+
+    expect(themeService.theme()).toBe('dark');
+    expect(document.documentElement.dataset['theme']).toBe('dark');
+    expect(el.querySelector('nav')?.classList.contains('navbar-dark')).toBe(true);
   });
 });

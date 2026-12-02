@@ -3,17 +3,26 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { ConfirmModalComponent } from '../../../components/confirm-modal/confirm-modal';
+import { PaginationComponent } from '../../../components/pagination/pagination';
 import { Product } from '../../../models/product';
 import { CategoryService } from '../../../services/category';
 import { ProductService } from '../../../services/product';
 import { ToastService } from '../../../services/toast';
-import { discountPercentOf, discountedPrice, hasPromo } from '../../../utils/product-filter';
+import {
+  discountPercentOf,
+  discountedPrice,
+  hasPromo,
+  pageCount,
+  paginate,
+} from '../../../utils/product-filter';
 import { normalizeText } from '../../../utils/text';
+
+const PAGE_SIZE = 8;
 
 @Component({
   selector: 'app-admin-products',
   standalone: true,
-  imports: [CommonModule, FormsModule, RouterLink, ConfirmModalComponent],
+  imports: [CommonModule, FormsModule, RouterLink, ConfirmModalComponent, PaginationComponent],
   templateUrl: './admin-products.html',
   styleUrl: './admin-products.css',
 })
@@ -27,6 +36,7 @@ export class AdminProductsComponent implements OnInit {
   readonly isLoading = signal(true);
   readonly search = signal('');
   readonly categoryFilter = signal('');
+  readonly currentPage = signal(1);
   readonly productToDelete = signal<Product | null>(null);
 
   /** Édition rapide en ligne (prix + promotion % + stock) identifiée par l'id du produit. */
@@ -48,6 +58,12 @@ export class AdminProductsComponent implements OnInit {
       return normalizeText(`${product.name} ${product.origin}`).includes(term);
     });
   });
+
+  readonly totalPages = computed(() => pageCount(this.filteredProducts().length, PAGE_SIZE));
+  readonly safePage = computed(() => Math.min(this.currentPage(), this.totalPages()));
+  readonly pagedProducts = computed(() =>
+    paginate(this.filteredProducts(), this.safePage(), PAGE_SIZE),
+  );
 
   readonly outOfStockCount = computed(
     () => this.products().filter((product) => product.stock === 0).length,
@@ -78,6 +94,27 @@ export class AdminProductsComponent implements OnInit {
 
   categoryName(categoryId: string): string {
     return this.categoryService.nameOf(categoryId) || '—';
+  }
+
+  setSearch(term: string): void {
+    this.search.set(term);
+    this.currentPage.set(1);
+    this.quickEditId.set(null);
+  }
+
+  setCategoryFilter(categoryId: string): void {
+    this.categoryFilter.set(categoryId);
+    this.currentPage.set(1);
+    this.quickEditId.set(null);
+  }
+
+  onPageChange(page: number): void {
+    this.currentPage.set(page);
+    this.quickEditId.set(null);
+    document.getElementById('admin-products-table')?.scrollIntoView?.({
+      behavior: 'smooth',
+      block: 'start',
+    });
   }
 
   startQuickEdit(product: Product): void {
@@ -137,6 +174,7 @@ export class AdminProductsComponent implements OnInit {
     this.productService.deleteProduct(target.id).subscribe({
       next: () => {
         this.products.update((list) => list.filter((item) => item.id !== target.id));
+        this.currentPage.set(Math.min(this.currentPage(), this.totalPages()));
         this.toast.show(`Produit « ${target.name} » supprimé.`);
         this.productToDelete.set(null);
       },

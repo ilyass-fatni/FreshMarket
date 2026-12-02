@@ -1,4 +1,4 @@
 .fm-footer {
-  border-top: 1px solid rgba(247, 240, 212, 0.14);
+  border-top: 1px solid var(--fm-navbar-border);
   background-color: var(--fm-forest-deep);
 }
