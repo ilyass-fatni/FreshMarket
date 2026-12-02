@@ -10,7 +10,7 @@ Application e-commerce Angular (fruits, légumes et épices) connectée à une A
 - Affichage des produits sous forme de cartes réutilisables (`ProductCard`) avec image, catégorie, origine, prix/unité, promotions (`-X%` + prix barré), badge **Anti-Gaspi** avec date d'expiration très courte (`expirationLabel`) et disponibilité factorisée (`stockLabel` dans `utils/product-filter.ts`) :
   - **Visiteur (non connecté)** : voit uniquement **Disponible** ou **Rupture de stock** (la quantité exacte est masquée).
   - **Client / Administrateur (connecté)** : voit la quantité disponible (`En stock (X)`).
-- Consultation de la fiche détaillée d'un produit (`/products/:id`).
+- Consultation de la fiche détaillée d'un produit (`/products/:id`), incluant pour l'administrateur les boutons **Modifier** et **Supprimer** (avec modale de confirmation).
 - Recherche insensible aux accents et à la casse (`normalizeText`).
 - Filtrage par catégorie dynamique (Fruits, Légumes, Épices, et toute catégorie créée par l'administrateur), filtre rapide **Promotions** et filtre **Anti-Gaspi -40 %**.
 - Filtrage par intervalle de prix (`Prix min` / `Prix max`, basé sur le prix après remise) et tri par prix croissant ou décroissant.
@@ -18,18 +18,23 @@ Application e-commerce Angular (fruits, légumes et épices) connectée à une A
 
 ### 2. Authentification, inscription, rôles et Guards (`/login`, `/register`)
 - Distinction des rôles `client` et `admin` via `AuthService`.
-- **Connexion** et **Inscription client** (`Nom d'utilisateur`, `Adresse email`, `Mot de passe`) accessibles via les onglets dédiés de `/login` ou la route `/register`, avec sauvegarde du nouveau client dans `db.json` et connexion automatique.
+- **Connexion** et **Inscription client** (`Nom d'utilisateur`, `Adresse email`, `Mot de passe`) accessibles via les onglets dédiés de `/login` ou la route `/register`.
+- Après inscription réussie, le nouveau client est enregistré dans `db.json` sans connexion automatique : un message de confirmation (**« Inscription réussie »**) s'affiche et l'utilisateur est redirigé vers `/login` pour saisir son email et son mot de passe.
 - Validation des formulaires réactifs (`ReactiveFormsModule`).
 - Persistance de la session dans `localStorage` (`freshmarket.session`) après actualisation de la page.
-- Barre de navigation (`NavbarComponent`) adaptée au rôle et à l'état de connexion avec bouton **Déconnexion**.
+- Barre de navigation (`NavbarComponent`) adaptée au rôle et à l'état de connexion avec bouton **Déconnexion** et bascule de thème.
 - Protection des routes avec `adminGuard`, `clientGuard` et `guestGuard` (`auth.guard.ts`) et redirection automatique des utilisateurs non autorisés.
 
 ### 3. Espace administrateur (`/admin`, `/admin/products/new`, `/admin/products/:id/edit`, `/admin/categories`)
-- Liste des produits avec statistiques, filtre, ajustement rapide en ligne du prix, de la promotion (`%`) et du stock, et suppression après confirmation (`ConfirmModalComponent`).
-- **Composant formulaire unique réutilisable (DRY)** : `ProductFormComponent` sert à la fois à l'ajout et à la modification des produits (incluant la gestion de `Promotion (%)`) via `AdminProductFormPageComponent`.
+- Liste des produits paginée (**8 produits par page** via `PaginationComponent`), avec statistiques, filtre par nom/origine ou catégorie, ajustement rapide en ligne du prix, de la promotion (`%`) et du stock, et suppression après confirmation (`ConfirmModalComponent`).
+- **Composant formulaire unique réutilisable (DRY)** : `ProductFormComponent` sert à la fois à l'ajout et à la modification des produits (incluant la gestion de `Promotion (%)` et l'option **Anti-Gaspi**) via `AdminProductFormPageComponent`.
 - Gestion complète des catégories (ajout, modification, suppression protégée si des produits sont associés).
 
-### 4. Bonus : Panier client, paiement simulé & persistance par utilisateur (`/cart`)
+### 4. Interface, thèmes & identité visuelle
+- **Double thème Clair / Sombre (`ThemeService`)** : mode sombre par défaut **Forêt & Agrumes** et mode clair **Blanc & Menthe**, sélectionnables depuis la barre de navigation et mémorisés dans `localStorage` (`freshmarket_theme`).
+- Typographie **Outfit** (titres & boutons) + **DM Sans** (textes), boutons au style **Soft 3D** et icône de navigateur dédiée (`public/favicon.svg`, `public/favicon.ico`).
+
+### 5. Bonus : Panier client, paiement simulé & persistance par utilisateur (`/cart`)
 - Ajout au panier (limité au stock disponible), modification des quantités, suppression d'un article, vidage avec confirmation, calcul des sous-totaux et du montant total.
 - Pop-up **« Passer au paiement »** (simulation de règlement par carte bancaire ou paiement à la livraison) lors de la validation de la commande via `ConfirmModalComponent`.
 - Persistance du panier dans `db.json` (`carts` associés à `userId`) : chaque client retrouve son panier après déconnexion, reconnexion ou actualisation.
@@ -39,13 +44,15 @@ Application e-commerce Angular (fruits, légumes et épices) connectée à une A
 ## Architecture du projet
 
 ```text
-public/images/products/            # 40 images locales des produits et paniers anti-gaspi
+public/
+├── favicon.svg / favicon.ico      # Icône de navigateur FreshMarket
+└── images/products/               # 40 images locales des produits et paniers anti-gaspi
 src/app/
 ├── core/
 │   └── api-url.ts                 # URL de base de l'API (http://localhost:3000)
 ├── models/                        # Interfaces TypeScript (Product, Category, User, Cart)
 ├── utils/                         # Fonctions pures (normalisation, slugify, filtres, stockLabel, pagination)
-├── services/                      # AuthService, ProductService, CategoryService, CartService, ToastService
+├── services/                      # AuthService, ProductService, CategoryService, CartService, ThemeService, ToastService
 ├── guards/
 │   └── auth.guard.ts              # adminGuard, clientGuard, guestGuard, authGuard
 ├── components/                    # Composants réutilisables (Navbar, ProductCard, ProductForm, Pagination, ConfirmModal, ToastContainer)
