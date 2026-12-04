@@ -86,10 +86,10 @@
       <button
         type="button"
         class="btn btn-sm btn-card-add d-flex align-items-center gap-1"
-        [disabled]="product.stock === 0 || (auth.isClient() && cartQuantity >= product.stock)"
+        [disabled]="product.stock === 0 || cartQuantity >= product.stock"
         (click)="onAddToCart()">
         <i class="bi bi-cart-plus"></i>
-        <span>{{ auth.isClient() && cartQuantity > 0 ? 'Ajouter (' + cartQuantity + ')' : 'Ajouter' }}</span>
+        <span>{{ cartQuantity > 0 ? 'Ajouter (' + cartQuantity + ')' : 'Ajouter' }}</span>
       </button>
       }
     </div>

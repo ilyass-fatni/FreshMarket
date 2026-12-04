@@ -274,7 +274,7 @@
   } @else {
   <div class="row g-4">
     @for (product of pagedProducts(); track product.id) {
-    <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+    <div class="col-12 col-sm-6 col-md-4">
       <app-product-card
         [product]="product"
         [cartQuantity]="cart.quantityOf(product.id)"

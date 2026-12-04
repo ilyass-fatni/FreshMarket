@@ -36,6 +36,20 @@ export const adminGuard: CanActivateFn = (_route, state) => {
   return true;
 };
 
+/** Autorise visiteurs et clients à consulter/remplir le panier ; bloque uniquement les administrateurs. */
+export const cartGuard: CanActivateFn = () => {
+  const auth = inject(AuthService);
+  const router = inject(Router);
+  const toast = inject(ToastService);
+
+  if (!auth.isAdmin()) {
+    return true;
+  }
+
+  toast.show('Le panier est réservé aux comptes clients et visiteurs.', 'info');
+  return router.createUrlTree(['/admin']);
+};
+
 /** Réserve la route aux clients (ex. panier personnel). */
 export const clientGuard: CanActivateFn = (_route, state) => {
   const auth = inject(AuthService);

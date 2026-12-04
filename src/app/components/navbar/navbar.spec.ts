@@ -14,6 +14,7 @@ describe('NavbarComponent', () => {
   let currentUser: ReturnType<typeof signal<SessionUser | null>>;
   let isAdmin: ReturnType<typeof signal<boolean>>;
   let isClient: ReturnType<typeof signal<boolean>>;
+  let cartCount: ReturnType<typeof signal<number>>;
   let logoutSpy: ReturnType<typeof vi.fn>;
   let themeService: ThemeService;
 
@@ -25,6 +26,7 @@ describe('NavbarComponent', () => {
     currentUser = signal<SessionUser | null>(null);
     isAdmin = signal(false);
     isClient = signal(false);
+    cartCount = signal(0);
     logoutSpy = vi.fn();
 
     await TestBed.configureTestingModule({
@@ -42,7 +44,7 @@ describe('NavbarComponent', () => {
         },
         {
           provide: CartService,
-          useValue: { itemCount: signal(0).asReadonly() },
+          useValue: { itemCount: cartCount.asReadonly() },
         },
         {
           provide: ToastService,
@@ -62,11 +64,18 @@ describe('NavbarComponent', () => {
     delete document.documentElement.dataset['bsTheme'];
   });
 
-  it('shows Inscription and Connexion buttons for guests', () => {
-    const text = (fixture.nativeElement as HTMLElement).textContent ?? '';
+  it('shows Inscription and Connexion buttons for guests without a search bar', () => {
+    cartCount.set(3);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    const text = el.textContent ?? '';
     expect(text).toContain('Inscription');
     expect(text).toContain('Connexion');
+    expect(text).toContain('Panier');
+    expect(text).toContain('3');
     expect(text).not.toContain('Déconnexion');
+    expect(el.querySelector('input[type="search"]')).toBeNull();
   });
 
   it('displays username and Déconnexion button instead of Quitter when signed in', () => {

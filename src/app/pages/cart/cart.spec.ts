@@ -31,11 +31,25 @@ const MOCK_PRODUCT: Product = {
 
 describe('CartComponent', () => {
   let fixture: ComponentFixture<CartComponent>;
+  let currentUser: ReturnType<typeof signal<{
+    id: string;
+    firstName: string;
+    lastName: string;
+    email: string;
+    role: 'client';
+  } | null>>;
   let cartItems: ReturnType<typeof signal<CartItem[]>>;
   let clearSpy: ReturnType<typeof vi.fn>;
   let toastSpy: ReturnType<typeof vi.fn>;
 
   beforeEach(async () => {
+    currentUser = signal({
+      id: '2',
+      firstName: 'Camille',
+      lastName: 'Martin',
+      email: 'camille.martin@mail.fr',
+      role: 'client',
+    });
     cartItems = signal<CartItem[]>([{ productId: '1', quantity: 2 }]);
     clearSpy = vi.fn(() => cartItems.set([]));
     toastSpy = vi.fn();
@@ -54,13 +68,7 @@ describe('CartComponent', () => {
         {
           provide: AuthService,
           useValue: {
-            currentUser: signal({
-              id: '2',
-              firstName: 'Camille',
-              lastName: 'Martin',
-              email: 'camille.martin@mail.fr',
-              role: 'client',
-            }).asReadonly(),
+            currentUser: currentUser.asReadonly(),
           },
         },
         {
@@ -147,5 +155,18 @@ describe('CartComponent', () => {
       'success',
       4500,
     );
+  });
+
+  it('prompts visitor on /cart to sign in or register while preserving cart items and hiding exact stock', () => {
+    currentUser.set(null);
+    fixture.detectChanges();
+
+    const el = fixture.nativeElement as HTMLElement;
+    const text = el.textContent ?? '';
+    expect(text).toContain('Se connecter pour commander');
+    expect(text).toContain('Créer un compte client');
+    expect(text).toContain('Produit disponible');
+    expect(text).not.toContain('Stock disponible : 20');
+    expect(text).not.toContain('Valider la commande');
   });
 });

@@ -23,7 +23,7 @@ import {
   paginate,
 } from '../../utils/product-filter';
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 6;
 
 @Component({
   selector: 'app-home',
@@ -106,7 +106,7 @@ export class HomeComponent implements OnInit {
   }
 
   scrollToCatalog(): void {
-    document.getElementById('catalogue')?.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById('catalogue')?.scrollIntoView?.({ behavior: 'smooth' });
   }
 
   setSearch(search: string): void {
@@ -151,9 +151,8 @@ export class HomeComponent implements OnInit {
   }
 
   handleAddToCart(product: Product): void {
-    if (!this.auth.isAuthenticated()) {
-      this.toast.show('Connectez-vous en tant que client pour ajouter des produits au panier.', 'info');
-      this.router.navigate(['/login'], { queryParams: { redirect: '/' } });
+    if (this.auth.isAdmin()) {
+      this.toast.show('Le panier est réservé aux comptes clients et visiteurs.', 'info');
       return;
     }
     this.cart.addAndNotify(product);

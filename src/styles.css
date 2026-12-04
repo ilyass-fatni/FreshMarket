@@ -80,9 +80,6 @@
   --fm-navbar-bg: rgba(6, 44, 37, 0.94);
   --fm-navbar-border: rgba(247, 240, 212, 0.14);
   --fm-navbar-link: rgba(247, 240, 212, 0.85);
-  --fm-navbar-search-bg: rgba(4, 32, 27, 0.65);
-  --fm-navbar-search-border: rgba(247, 240, 212, 0.5);
-  --fm-navbar-search-placeholder: rgba(247, 240, 212, 0.55);
   --fm-navbar-user-bg: rgba(247, 240, 212, 0.08);
   --fm-brand-petal: #f7f0d4;
   --fm-brand-center: #f4b41a;
@@ -220,9 +217,6 @@
   --fm-navbar-bg: rgba(255, 255, 255, 0.94);
   --fm-navbar-border: #cfe3d8;
   --fm-navbar-link: #1d4a3a;
-  --fm-navbar-search-bg: #f2f8f5;
-  --fm-navbar-search-border: #b8d4c5;
-  --fm-navbar-search-placeholder: #6c8a7d;
   --fm-navbar-user-bg: #ecf6f0;
   --fm-brand-petal: #047857;
   --fm-brand-center: #10b981;

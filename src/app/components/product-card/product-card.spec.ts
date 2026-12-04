@@ -60,6 +60,21 @@ describe('ProductCard', () => {
     expect(text).toContain('-20%');
   });
 
+  it('shows current guest cart quantity on Ajouter button and disables at stock limit', async () => {
+    fixture.componentRef.setInput('cartQuantity', 2);
+    await fixture.whenStable();
+    let el = fixture.nativeElement as HTMLElement;
+    let addBtn = el.querySelector<HTMLButtonElement>('button.btn-card-add');
+    expect(addBtn?.textContent).toContain('Ajouter (2)');
+    expect(addBtn?.disabled).toBe(false);
+
+    fixture.componentRef.setInput('cartQuantity', 10);
+    await fixture.whenStable();
+    el = fixture.nativeElement as HTMLElement;
+    addBtn = el.querySelector<HTMLButtonElement>('button.btn-card-add');
+    expect(addBtn?.disabled).toBe(true);
+  });
+
   it('shows exact stock quantity when authenticated', async () => {
     isAuthenticated.set(true);
     isClient.set(true);

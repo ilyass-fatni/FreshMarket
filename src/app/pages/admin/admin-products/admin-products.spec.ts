@@ -72,12 +72,13 @@ describe('AdminProductsComponent', () => {
     await fixture.whenStable();
   });
 
-  it('paginates products at 8 per page and navigates to page 2', () => {
+  it('paginates products at 6 per page (3 per row grid) and navigates to page 2', () => {
     const el = fixture.nativeElement as HTMLElement;
-    expect(el.querySelectorAll('tbody tr').length).toBe(8);
+    expect(el.querySelectorAll('.admin-product-card').length).toBe(6);
+    expect(el.querySelectorAll('#admin-products-table > .col-lg-4').length).toBe(6);
     expect(el.querySelector('app-pagination')?.textContent).toContain('Page 1 sur 2 (10 produit(s))');
     expect(el.textContent).toContain('Produit 1');
-    expect(el.textContent).not.toContain('Produit 9');
+    expect(el.textContent).not.toContain('Produit 7');
 
     const page2Btn = Array.from(el.querySelectorAll<HTMLButtonElement>('app-pagination button')).find(
       (b) => b.textContent?.trim() === '2',
@@ -86,8 +87,8 @@ describe('AdminProductsComponent', () => {
     fixture.detectChanges();
 
     expect(component.currentPage()).toBe(2);
-    expect(el.querySelectorAll('tbody tr').length).toBe(2);
-    expect(el.textContent).toContain('Produit 9');
+    expect(el.querySelectorAll('.admin-product-card').length).toBe(4);
+    expect(el.textContent).toContain('Produit 7');
     expect(el.textContent).toContain('Produit 10');
   });
 
@@ -109,20 +110,30 @@ describe('AdminProductsComponent', () => {
     expect(component.currentPage()).toBe(1);
   });
 
-  it('clamps back to previous page when deleting the last item on page 2', () => {
-    component.products.set(makeProducts(9));
+  it('opens confirmation modal before deleting and clamps back when deleting last item on page 2', () => {
+    component.products.set(makeProducts(7));
     component.onPageChange(2);
     fixture.detectChanges();
 
-    expect(component.pagedProducts().map((p) => p.id)).toEqual(['9']);
+    expect(component.pagedProducts().map((p) => p.id)).toEqual(['7']);
 
-    component.askDelete(component.pagedProducts()[0]);
-    component.confirmDelete();
+    const el = fixture.nativeElement as HTMLElement;
+    const deleteIconBtn = el.querySelector<HTMLButtonElement>('.admin-product-card button[title="Supprimer"]');
+    deleteIconBtn?.click();
     fixture.detectChanges();
 
-    expect(deleteProductSpy).toHaveBeenCalledWith('9');
+    expect(deleteProductSpy).not.toHaveBeenCalled();
+    const confirmBtn = Array.from(el.querySelectorAll<HTMLButtonElement>('[role="dialog"] button')).find(
+      (b) => b.textContent?.trim() === 'Supprimer',
+    );
+    expect(confirmBtn).toBeTruthy();
+
+    confirmBtn?.click();
+    fixture.detectChanges();
+
+    expect(deleteProductSpy).toHaveBeenCalledWith('7');
     expect(component.totalPages()).toBe(1);
     expect(component.safePage()).toBe(1);
-    expect(component.pagedProducts().length).toBe(8);
+    expect(component.pagedProducts().length).toBe(6);
   });
 });

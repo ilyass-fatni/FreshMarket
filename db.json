@@ -32,6 +32,33 @@
       "password": "123456",
       "role": "client",
       "id": "1G6bJHHm0og"
+    },
+    {
+      "username": "leo",
+      "firstName": "leo",
+      "lastName": "",
+      "email": "leo@gmail.com",
+      "password": "789456",
+      "role": "client",
+      "id": "rHKtfSdqyKM"
+    },
+    {
+      "username": "neymar",
+      "firstName": "neymar",
+      "lastName": "",
+      "email": "neymar@gmail.com",
+      "password": "123456",
+      "role": "client",
+      "id": "Xf9ylSaulrs"
+    },
+    {
+      "username": "yassine",
+      "firstName": "yassine",
+      "lastName": "",
+      "email": "yassine@gmail.com",
+      "password": "123456",
+      "role": "client",
+      "id": "n5py85qTqgA"
     }
   ],
   "categories": [
@@ -413,15 +440,17 @@
       "origin": "France"
     },
     {
-      "id": "33",
       "name": "Cardamome verte",
       "description": "Gousses de cardamome au parfum frais et camphré. Sachet de 50 g.",
       "image": "/images/products/cardamome-verte.jpg",
       "price": 6.9,
+      "discountPercent": 40,
       "unit": "sachet",
       "categoryId": "3",
-      "stock": 0,
-      "origin": "Guatemala"
+      "stock": 1,
+      "origin": "Guatemala",
+      "antiGaspi": false,
+      "id": "33"
     },
     {
       "id": "34",
@@ -519,7 +548,7 @@
       "userId": "2",
       "items": [
         {
-          "productId": "24",
+          "productId": "2",
           "quantity": 1
         }
       ]
@@ -550,6 +579,21 @@
         }
       ],
       "id": "-XTWWjEr0jE"
+    },
+    {
+      "userId": "rHKtfSdqyKM",
+      "items": [],
+      "id": "6Py6T7Z4lSE"
+    },
+    {
+      "userId": "Xf9ylSaulrs",
+      "items": [],
+      "id": "fUm3LWT4saE"
+    },
+    {
+      "userId": "n5py85qTqgA",
+      "items": [],
+      "id": "py-zIsvSe6A"
     }
   ],
   "$schema": "./node_modules/json-server/schema.json"

@@ -8,6 +8,10 @@
       <p class="text-muted small mb-0">
         Panier personnel de <strong>{{ user.username || (user.firstName + ' ' + user.lastName).trim() }}</strong> (sauvegardé automatiquement).
       </p>
+      } @else {
+      <p class="text-muted small mb-0">
+        Panier visiteur conservé sur cet appareil — connectez-vous ou inscrivez-vous pour l'associer à votre compte.
+      </p>
       }
     </div>
 
@@ -59,7 +63,11 @@
                         {{ line.product.name }}
                       </a>
                       <div class="small text-muted">
+                        @if (isAuthenticated()) {
                         Stock disponible : {{ line.product.stock }} {{ line.product.unit }}
+                        } @else {
+                        {{ line.product.stock > 0 ? 'Produit disponible' : 'Rupture de stock' }} · / {{ line.product.unit }}
+                        }
                       </div>
                     </div>
                   </div>
@@ -142,9 +150,30 @@
           <span class="fs-4 fw-bold fm-price-citrus">{{ totalAmount() | number:'1.2-2' }} €</span>
         </div>
 
+        @if (isAuthenticated()) {
         <button type="button" class="btn btn-fm-gold w-100 py-2" (click)="checkout()">
           <i class="bi bi-bag-check me-2"></i>Valider la commande
         </button>
+        } @else {
+        <div class="fm-alert-gold px-3 py-2 small mb-3">
+          <i class="bi bi-person-check me-1"></i>
+          Votre panier sera conservé et ajouté à votre compte après connexion ou inscription.
+        </div>
+        <div class="d-grid gap-2">
+          <a
+            routerLink="/login"
+            [queryParams]="{ redirect: '/cart' }"
+            class="btn btn-fm-gold py-2">
+            <i class="bi bi-box-arrow-in-right me-2"></i>Se connecter pour commander
+          </a>
+          <a
+            routerLink="/register"
+            [queryParams]="{ redirect: '/cart' }"
+            class="btn btn-fm-outline py-2">
+            <i class="bi bi-person-plus me-2"></i>Créer un compte client
+          </a>
+        </div>
+        }
       </div>
     </div>
   </div>

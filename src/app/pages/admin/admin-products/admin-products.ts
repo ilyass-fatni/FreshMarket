@@ -17,7 +17,7 @@ import {
 } from '../../../utils/product-filter';
 import { normalizeText } from '../../../utils/text';
 
-const PAGE_SIZE = 8;
+const PAGE_SIZE = 6;
 
 @Component({
   selector: 'app-admin-products',

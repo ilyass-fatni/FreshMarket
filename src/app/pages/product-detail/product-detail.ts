@@ -91,9 +91,8 @@ export class ProductDetailComponent implements OnInit {
   }
 
   addToCart(product: Product): void {
-    if (!this.auth.isAuthenticated()) {
-      this.toast.show('Connectez-vous en tant que client pour ajouter des produits au panier.', 'info');
-      this.router.navigate(['/login'], { queryParams: { redirect: `/products/${product.id}` } });
+    if (this.auth.isAdmin()) {
+      this.toast.show('Le panier est réservé aux comptes clients et visiteurs.', 'info');
       return;
     }
     this.cart.addAndNotify(product, this.quantity());

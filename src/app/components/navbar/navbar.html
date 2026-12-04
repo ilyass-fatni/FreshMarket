@@ -64,7 +64,7 @@
         </li>
         }
 
-        @if (auth.isClient()) {
+        @if (!auth.isAdmin()) {
         <li class="nav-item">
           <a class="nav-link d-flex align-items-center gap-1" routerLink="/cart" routerLinkActive="active">
             <i class="bi bi-cart3"></i>
@@ -80,20 +80,6 @@
       </ul>
 
       <div class="d-flex flex-wrap align-items-center gap-2">
-        <form class="nav-search-pill" (ngSubmit)="onSearchSubmit()">
-          <input
-            type="search"
-            class="nav-search-input"
-            placeholder="Rechercher un fruit, épice..."
-            aria-label="Rechercher un produit"
-            [ngModel]="searchTerm()"
-            (ngModelChange)="searchTerm.set($event)"
-            name="navSearch">
-          <button type="submit" class="nav-search-btn" aria-label="Lancer la recherche">
-            <i class="bi bi-search"></i>
-          </button>
-        </form>
-
         <button
           type="button"
           class="btn btn-sm btn-theme-toggle"

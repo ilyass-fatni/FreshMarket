@@ -87,134 +87,128 @@
     <div class="spinner-border" style="color: var(--fm-citrus);" role="status"></div>
   </div>
   } @else {
-  <div id="admin-products-table" class="fm-card overflow-hidden">
-    <div class="table-responsive">
-      <table class="table table-hover align-middle mb-0">
-        <thead class="table-light">
-          <tr>
-            <th>Produit</th>
-            <th>Catégorie</th>
-            <th>Prix</th>
-            <th>Promo</th>
-            <th>Stock</th>
-            <th class="text-end">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-          @for (product of pagedProducts(); track product.id) {
-          <tr>
-            <td>
-              <div class="d-flex align-items-center gap-3">
-                <img [src]="product.image" [alt]="product.name" class="admin-thumb">
-                <div>
-                  <div class="fw-semibold d-flex align-items-center gap-2">
-                    <span>{{ product.name }}</span>
-                    @if (product.antiGaspi) {
-                    <span class="badge fm-badge-lime">Anti-Gaspi</span>
-                    }
-                  </div>
-                  <div class="small text-muted">{{ product.origin }} · {{ product.unit }}</div>
-                </div>
-              </div>
-            </td>
-            <td>
+  <div id="admin-products-table" class="row g-4">
+    @for (product of pagedProducts(); track product.id) {
+    <div class="col-12 col-md-6 col-lg-4">
+      <div class="fm-card admin-product-card h-100 d-flex flex-column overflow-hidden">
+        <div class="p-3 border-bottom d-flex align-items-center gap-3">
+          <img [src]="product.image" [alt]="product.name" class="admin-thumb">
+          <div class="min-w-0 flex-grow-1">
+            <div class="d-flex flex-wrap align-items-center gap-1 mb-1">
               <span class="badge fm-badge-dark px-2 py-1">{{ categoryName(product.categoryId) }}</span>
-            </td>
+              @if (product.antiGaspi) {
+              <span class="badge fm-badge-lime">Anti-Gaspi</span>
+              }
+            </div>
+            <h2 class="h6 fw-bold mb-0 text-truncate fm-stat-value">{{ product.name }}</h2>
+            <div class="small text-muted text-truncate">{{ product.origin }} · {{ product.unit }}</div>
+          </div>
+        </div>
 
-            @if (quickEditId() === product.id) {
-            <td>
+        <div class="p-3 flex-grow-1 d-flex flex-column justify-content-center">
+          @if (quickEditId() === product.id) {
+          <div class="row g-2">
+            <div class="col-4">
+              <label class="form-label small mb-1">Prix (€)</label>
               <input
                 type="number"
                 step="0.01"
                 min="0.01"
-                class="form-control form-control-sm quick-input"
+                class="form-control form-control-sm"
                 [ngModel]="quickPrice()"
                 (ngModelChange)="quickPrice.set($event)">
-            </td>
-            <td>
+            </div>
+            <div class="col-4">
+              <label class="form-label small mb-1">Promo (%)</label>
               <input
                 type="number"
                 step="1"
                 min="0"
                 max="90"
-                class="form-control form-control-sm quick-input"
+                class="form-control form-control-sm"
                 [ngModel]="quickDiscount()"
                 (ngModelChange)="quickDiscount.set($event)">
-            </td>
-            <td>
+            </div>
+            <div class="col-4">
+              <label class="form-label small mb-1">Stock</label>
               <input
                 type="number"
                 step="1"
                 min="0"
-                class="form-control form-control-sm quick-input"
+                class="form-control form-control-sm"
                 [ngModel]="quickStock()"
                 (ngModelChange)="quickStock.set($event)">
-            </td>
-            <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button type="button" class="btn btn-fm-gold btn-sm" (click)="saveQuickEdit(product)" title="Enregistrer">
-                  <i class="bi bi-check-lg"></i>
-                </button>
-                <button type="button" class="btn btn-fm-outline btn-sm" (click)="cancelQuickEdit()" title="Annuler">
-                  <i class="bi bi-x-lg"></i>
-                </button>
-              </div>
-            </td>
-            } @else {
-            <td>
-              <span class="fw-semibold fm-price-lime">{{ discountedPrice(product) | number:'1.2-2' }} €</span>
+            </div>
+          </div>
+          } @else {
+          <div class="row g-2 text-center">
+            <div class="col-4">
+              <div class="small text-muted">Prix</div>
+              <div class="fw-bold fm-price-lime">{{ discountedPrice(product) | number:'1.2-2' }} €</div>
               @if (hasPromo(product)) {
-              <del class="text-muted small d-block">{{ product.price | number:'1.2-2' }} €</del>
+              <del class="text-muted small">{{ product.price | number:'1.2-2' }} €</del>
               }
-            </td>
-            <td>
+            </div>
+            <div class="col-4">
+              <div class="small text-muted">Promo</div>
               @if (hasPromo(product)) {
-              <span class="badge fm-badge-promo">-{{ discountPercentOf(product) }}%</span>
+              <span class="badge fm-badge-promo mt-1">-{{ discountPercentOf(product) }}%</span>
               } @else {
               <span class="text-muted small">—</span>
               }
-            </td>
-            <td>
-              <span class="badge" [ngClass]="product.stock > 0 ? 'fm-badge-lime' : 'fm-badge-out'">
+            </div>
+            <div class="col-4">
+              <div class="small text-muted">Stock</div>
+              <span class="badge mt-1" [ngClass]="product.stock > 0 ? 'fm-badge-lime' : 'fm-badge-out'">
                 {{ product.stock > 0 ? product.stock : 'Rupture (0)' }}
               </span>
-            </td>
-            <td class="text-end">
-              <div class="d-inline-flex gap-1">
-                <button
-                  type="button"
-                  class="btn btn-fm-outline btn-sm"
-                  (click)="startQuickEdit(product)"
-                  title="Ajuster prix, promotion et stock rapidement">
-                  <i class="bi bi-sliders"></i>
-                </button>
-                <a
-                  [routerLink]="['/admin/products', product.id, 'edit']"
-                  class="btn btn-fm-outline btn-sm"
-                  title="Modifier la fiche complète">
-                  <i class="bi bi-pencil"></i>
-                </a>
-                <button
-                  type="button"
-                  class="btn btn-fm-danger btn-sm"
-                  (click)="askDelete(product)"
-                  title="Supprimer">
-                  <i class="bi bi-trash"></i>
-                </button>
-              </div>
-            </td>
-            }
-          </tr>
-          } @empty {
-          <tr>
-            <td colspan="6" class="text-center text-muted py-4">
-              Aucun produit trouvé.
-            </td>
-          </tr>
+            </div>
+          </div>
           }
-        </tbody>
-      </table>
+        </div>
+
+        <div class="px-3 py-2 border-top fm-inset-panel d-flex flex-wrap justify-content-between align-items-center gap-2">
+          @if (quickEditId() === product.id) {
+          <button type="button" class="btn btn-fm-outline btn-sm" (click)="cancelQuickEdit()">
+            <i class="bi bi-x-lg me-1"></i>Annuler
+          </button>
+          <button type="button" class="btn btn-fm-gold btn-sm" (click)="saveQuickEdit(product)">
+            <i class="bi bi-check-lg me-1"></i>Enregistrer
+          </button>
+          } @else {
+          <button
+            type="button"
+            class="btn btn-fm-outline btn-sm"
+            (click)="startQuickEdit(product)"
+            title="Ajuster prix, promotion et stock rapidement">
+            <i class="bi bi-sliders me-1"></i>Ajuster
+          </button>
+          <div class="d-inline-flex gap-1">
+            <a
+              [routerLink]="['/admin/products', product.id, 'edit']"
+              class="btn btn-fm-outline btn-sm"
+              title="Modifier la fiche complète">
+              <i class="bi bi-pencil"></i>
+            </a>
+            <button
+              type="button"
+              class="btn btn-fm-danger btn-sm"
+              (click)="askDelete(product)"
+              title="Supprimer">
+              <i class="bi bi-trash"></i>
+            </button>
+          </div>
+          }
+        </div>
+      </div>
     </div>
+    } @empty {
+    <div class="col-12">
+      <div class="fm-card text-center text-muted py-4">
+        Aucun produit trouvé.
+      </div>
+    </div>
+    }
   </div>
 
   <app-pagination

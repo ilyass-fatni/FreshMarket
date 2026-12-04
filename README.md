@@ -14,7 +14,7 @@ Application e-commerce Angular (fruits, légumes et épices) connectée à une A
 - Recherche insensible aux accents et à la casse (`normalizeText`).
 - Filtrage par catégorie dynamique (Fruits, Légumes, Épices, et toute catégorie créée par l'administrateur), filtre rapide **Promotions** et filtre **Anti-Gaspi -40 %**.
 - Filtrage par intervalle de prix (`Prix min` / `Prix max`, basé sur le prix après remise) et tri par prix croissant ou décroissant.
-- Pagination des résultats (`PaginationComponent`) et affichage d'un message lorsqu'aucun produit ne correspond.
+- Pagination des résultats (**6 produits par page**, grille de **3 produits par ligne** via `PaginationComponent`) et affichage d'un message lorsqu'aucun produit ne correspond.
 
 ### 2. Authentification, inscription, rôles et Guards (`/login`, `/register`)
 - Distinction des rôles `client` et `admin` via `AuthService`.
@@ -22,11 +22,11 @@ Application e-commerce Angular (fruits, légumes et épices) connectée à une A
 - Après inscription réussie, le nouveau client est enregistré dans `db.json` sans connexion automatique : un message de confirmation (**« Inscription réussie »**) s'affiche et l'utilisateur est redirigé vers `/login` pour saisir son email et son mot de passe.
 - Validation des formulaires réactifs (`ReactiveFormsModule`).
 - Persistance de la session dans `localStorage` (`freshmarket.session`) après actualisation de la page.
-- Barre de navigation (`NavbarComponent`) adaptée au rôle et à l'état de connexion avec bouton **Déconnexion** et bascule de thème.
-- Protection des routes avec `adminGuard`, `clientGuard` et `guestGuard` (`auth.guard.ts`) et redirection automatique des utilisateurs non autorisés.
+- Barre de navigation (`NavbarComponent`) adaptée au rôle et à l'état de connexion avec accès au panier (visiteur et client), bouton **Déconnexion** et bascule de thème.
+- Protection des routes avec `adminGuard`, `cartGuard`, `clientGuard` et `guestGuard` (`auth.guard.ts`) et redirection automatique des utilisateurs non autorisés.
 
 ### 3. Espace administrateur (`/admin`, `/admin/products/new`, `/admin/products/:id/edit`, `/admin/categories`)
-- Liste des produits paginée (**8 produits par page** via `PaginationComponent`), avec statistiques, filtre par nom/origine ou catégorie, ajustement rapide en ligne du prix, de la promotion (`%`) et du stock, et suppression après confirmation (`ConfirmModalComponent`).
+- Liste des produits en grille de **3 cartes par ligne**, paginée à **6 produits par page** via `PaginationComponent`, avec statistiques, filtre par nom/origine ou catégorie, ajustement rapide en ligne du prix, de la promotion (`%`) et du stock, et suppression après confirmation (`ConfirmModalComponent`).
 - **Composant formulaire unique réutilisable (DRY)** : `ProductFormComponent` sert à la fois à l'ajout et à la modification des produits (incluant la gestion de `Promotion (%)` et l'option **Anti-Gaspi**) via `AdminProductFormPageComponent`.
 - Gestion complète des catégories (ajout, modification, suppression protégée si des produits sont associés).
 
@@ -34,10 +34,11 @@ Application e-commerce Angular (fruits, légumes et épices) connectée à une A
 - **Double thème Clair / Sombre (`ThemeService`)** : mode sombre par défaut **Forêt & Agrumes** et mode clair **Blanc & Menthe**, sélectionnables depuis la barre de navigation et mémorisés dans `localStorage` (`freshmarket_theme`).
 - Typographie **Outfit** (titres & boutons) + **DM Sans** (textes), boutons au style **Soft 3D** et icône de navigateur dédiée (`public/favicon.svg`, `public/favicon.ico`).
 
-### 5. Bonus : Panier client, paiement simulé & persistance par utilisateur (`/cart`)
-- Ajout au panier (limité au stock disponible), modification des quantités, suppression d'un article, vidage avec confirmation, calcul des sous-totaux et du montant total.
-- Pop-up **« Passer au paiement »** (simulation de règlement par carte bancaire ou paiement à la livraison) lors de la validation de la commande via `ConfirmModalComponent`.
-- Persistance du panier dans `db.json` (`carts` associés à `userId`) : chaque client retrouve son panier après déconnexion, reconnexion ou actualisation.
+### 5. Bonus : Panier visiteur/client, fusion à la connexion & paiement simulé (`/cart`)
+- Remplissage du panier disponible **dès le mode visiteur** (`localStorage` sous `freshmarket.guest_cart`), modification des quantités, suppression d'un article, vidage avec confirmation, calcul des sous-totaux et du montant total.
+- **Conservation et fusion à la connexion / inscription :** lors de la connexion d'un nouveau compte ou d'un client existant, les produits ajoutés en mode visiteur sont conservés ou additionnés au panier déjà présent dans `db.json` (dans la limite du stock disponible).
+- Pop-up **« Passer au paiement »** (simulation de règlement par carte bancaire ou paiement à la livraison) lors de la validation de la commande par un client connecté via `ConfirmModalComponent`.
+- Persistance du panier client dans `db.json` (`carts` associés à `userId`) : chaque client retrouve son panier après déconnexion, reconnexion ou actualisation.
 
 ---
 
@@ -54,7 +55,7 @@ src/app/
 ├── utils/                         # Fonctions pures (normalisation, slugify, filtres, stockLabel, pagination)
 ├── services/                      # AuthService, ProductService, CategoryService, CartService, ThemeService, ToastService
 ├── guards/
-│   └── auth.guard.ts              # adminGuard, clientGuard, guestGuard, authGuard
+│   └── auth.guard.ts              # adminGuard, cartGuard, clientGuard, guestGuard, authGuard
 ├── components/                    # Composants réutilisables (Navbar, ProductCard, ProductForm, Pagination, ConfirmModal, ToastContainer)
 └── pages/                         # HomeComponent, ProductDetailComponent, LoginComponent (/login & /register), CartComponent, Admin*
 ```

@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { adminGuard, clientGuard, guestGuard } from './guards/auth.guard';
+import { adminGuard, cartGuard, guestGuard } from './guards/auth.guard';
 import { AdminCategoriesComponent } from './pages/admin/admin-categories/admin-categories';
 import { AdminProductFormPageComponent } from './pages/admin/admin-product-form/admin-product-form';
 import { AdminProductsComponent } from './pages/admin/admin-products/admin-products';
@@ -13,7 +13,7 @@ export const routes: Routes = [
   { path: 'products/:id', component: ProductDetailComponent },
   { path: 'login', component: LoginComponent, canActivate: [guestGuard] },
   { path: 'register', component: LoginComponent, canActivate: [guestGuard], data: { mode: 'register' } },
-  { path: 'cart', component: CartComponent, canActivate: [clientGuard] },
+  { path: 'cart', component: CartComponent, canActivate: [cartGuard] },
   { path: 'admin', component: AdminProductsComponent, canActivate: [adminGuard] },
   { path: 'admin/products/new', component: AdminProductFormPageComponent, canActivate: [adminGuard] },
   { path: 'admin/products/:id/edit', component: AdminProductFormPageComponent, canActivate: [adminGuard] },

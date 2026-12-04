@@ -1,6 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { ConfirmModalComponent } from '../../components/confirm-modal/confirm-modal';
 import { Product } from '../../models/product';
 import { AuthService } from '../../services/auth';
@@ -25,9 +25,12 @@ export interface CartLine {
 })
 export class CartComponent implements OnInit {
   private readonly productService = inject(ProductService);
+  private readonly router = inject(Router);
   readonly cart = inject(CartService);
   readonly auth = inject(AuthService);
   private readonly toast = inject(ToastService);
+
+  readonly isAuthenticated = computed(() => this.auth.currentUser() !== null);
 
   readonly products = signal<Product[]>([]);
   readonly isLoading = signal(true);
@@ -132,6 +135,11 @@ export class CartComponent implements OnInit {
 
   checkout(): void {
     if (this.lines().length === 0) return;
+    if (!this.isAuthenticated()) {
+      this.toast.show('Connectez-vous ou créez un compte pour valider votre commande.', 'info');
+      this.router.navigate(['/login'], { queryParams: { redirect: '/cart' } });
+      return;
+    }
     this.paymentModalOpen.set(true);
   }
 

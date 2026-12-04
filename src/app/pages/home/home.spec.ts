@@ -99,4 +99,24 @@ describe('HomeComponent', () => {
     expect(page.querySelectorAll('app-product-card').length).toBe(1);
     expect(page.textContent).toContain('Panier Anti-Gaspi Fruits');
   });
+
+  it('paginates catalog at maximum 6 products per page in a 3-per-row grid', () => {
+    const nineProducts: Product[] = Array.from({ length: 9 }, (_, i) => ({
+      ...MOCK_PRODUCTS[0],
+      id: String(i + 1),
+      name: `Produit ${i + 1}`,
+    }));
+    component.products.set(nineProducts);
+    fixture.detectChanges();
+
+    const page = fixture.nativeElement as HTMLElement;
+    const cards = Array.from(page.querySelectorAll('app-product-card'));
+    expect(cards.length).toBe(6);
+    expect(cards.every((c) => c.parentElement?.classList.contains('col-md-4'))).toBe(true);
+    expect(page.querySelector('app-pagination')?.textContent).toContain('Page 1 sur 2 (9 produit(s))');
+
+    component.onPageChange(2);
+    fixture.detectChanges();
+    expect(page.querySelectorAll('app-product-card').length).toBe(3);
+  });
 });
