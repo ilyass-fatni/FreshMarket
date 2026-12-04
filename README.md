@@ -105,3 +105,15 @@ Ouvrez ensuite votre navigateur sur `http://localhost:4200/`.
 npm run build
 npm test
 ```
+
+---
+
+## Déploiement sur Render (`render.yaml` & `server.mjs`)
+
+Le dépôt inclut `render.yaml`, `.node-version` (`24.15.0`) et `server.mjs` pour héberger **à la fois** l'application Angular compilée et l'API `json-server` sous `/api` sur un seul `Web Service` Node :
+
+- En développement local (`ng serve` sur `:4200`), [api-url.ts](src/app/core/api-url.ts) pointe vers `http://localhost:3000`.
+- En production (Render ou `npm run start:render`), les appels passent par `/api` sur la même origine, tandis que les routes Angular (`/cart`, `/login`, `/admin`, `/products/:id`) renvoient `index.html`.
+- **Commandes Render :**
+  - **Build Command :** `npm ci --include=dev && npm run build`
+  - **Start Command :** `npm run start:render`

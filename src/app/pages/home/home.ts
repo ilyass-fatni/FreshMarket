@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { API_URL } from '../../core/api-url';
 import { PaginationComponent } from '../../components/pagination/pagination';
 import { ProductCard } from '../../components/product-card/product-card';
 import { Product } from '../../models/product';
@@ -98,7 +99,9 @@ export class HomeComponent implements OnInit {
       },
       error: () => {
         this.loadError.set(
-          "Impossible de joindre l'API locale (http://localhost:3000). Vérifiez que json-server est démarré.",
+          API_URL === '/api'
+            ? "Impossible de joindre le serveur FreshMarket. Veuillez patienter quelques secondes puis actualiser."
+            : "Impossible de joindre l'API locale (http://localhost:3000). Vérifiez que json-server est démarré.",
         );
         this.isLoading.set(false);
       },

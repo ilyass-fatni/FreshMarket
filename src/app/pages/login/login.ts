@@ -1,6 +1,7 @@
 import { Component, OnInit, inject, signal } from '@angular/core';
 import { AbstractControl, FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
+import { API_URL } from '../../core/api-url';
 import { SessionUser } from '../../models/user';
 import {
   AuthService,
@@ -105,7 +106,11 @@ export class LoginComponent implements OnInit {
         if (err instanceof InvalidCredentialsError) {
           this.errorMessage.set('Email ou mot de passe incorrect.');
         } else {
-          this.errorMessage.set("Impossible de joindre le serveur d'authentification (port 3000).");
+          this.errorMessage.set(
+            API_URL === '/api'
+              ? "Impossible de joindre le serveur d'authentification."
+              : "Impossible de joindre le serveur d'authentification (port 3000).",
+          );
         }
       },
     });
@@ -145,7 +150,11 @@ export class LoginComponent implements OnInit {
         if (err instanceof EmailAlreadyUsedError || err instanceof UsernameAlreadyUsedError) {
           this.errorMessage.set(err.message);
         } else {
-          this.errorMessage.set("Impossible de joindre le serveur d'inscription (port 3000).");
+          this.errorMessage.set(
+            API_URL === '/api'
+              ? "Impossible de joindre le serveur d'inscription."
+              : "Impossible de joindre le serveur d'inscription (port 3000).",
+          );
         }
       },
     });
